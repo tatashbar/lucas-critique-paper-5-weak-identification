@@ -1,0 +1,1030 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\hyphenation{Klei-ber-gen Ma-vro-ei-dis Gug-gen-ber-ger Kuer-stei-ner Mi-ku-she-va Econo-met-ric Econo-met-rica Econo-met-rics}
+
+% Number of the paper in the series.
+\newcommand{\papernum}{5}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{^{\top}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\AR}{\mathrm{AR}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\vecop}{\operatorname{vec}}
+\newcommand{\chis}[1]{\chi^2_{#1}}
+\newcommand{\Qd}{Q_{\det}}
+\newenvironment{stmt}[1]{\par\medskip\noindent\textbf{#1.}\itshape\ }{\par\medskip}
+\newenvironment{pf}[1]{\par\smallskip\noindent\textit{Proof of #1.}\ }{\hfill$\square$\par\smallskip}
+
+\title{Policy-Rule Counterfactuals after the Lucas Critique,\\ Paper \papernum:
+Weak identification and the limits of a standard test}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1.0, 1 December 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Policy-Rule Counterfactuals after the Lucas Critique, Paper \papernum: Weak identification and the limits of a standard test}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The centre of this paper is an analytic treatment of the main design of the first chapter of Lee's
+(2014) thesis. Lee
+showed by simulation that the subset Anderson--Rubin test with reduced degrees of freedom, a standard
+test in instrumental-variable models, over-rejects under a general covariance when the nuisance coefficient is weakly identified, and that the projection
+critical value is numerically sharp. For his two-instrument design without identification we derive
+the exact null distribution and a closed-form size (up to 14.65\% at nominal 5\%), prove that sharpness
+there and for every even number of instruments, and give a time-series design producing these
+covariances. Guggenberger, Kleibergen, Mavroeidis and Chen (2012) prove the reduced bound under a
+Kronecker covariance; Kleibergen and Mavroeidis (2009, Theorem~1; proof in an unpublished 2008 paper)
+and the preprint arXiv:2507.01167 state it without that restriction; we set the exact law beside
+them. Lee's question, whether the reduced value is valid under conditional heteroskedasticity alone,
+remains open, with two partial results. The counterfactual under a new policy rule is a rank condition
+on raw responses; for it the projection set is valid at every rank, and two rank statistics
+distinguish weak experiments from a nearly indeterminate rule. The results have not yet been
+peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+A counterfactual under a new policy rule, the object of the critique of Lucas (1976), in the linear
+framework of McKay and Wolf (2023), is the
+solution of a linear system whose coefficient matrix is estimated. When that matrix is close to
+singular, confidence statements obtained by linearisation fail. There are two different reasons for
+near singularity: the policy experiments are weakly identified, or the new rule is nearly
+indeterminate on the span of the experiments, however well these are identified. Earlier papers of
+this series treat what a rule counterfactual requires in population (Atashbar 2026a, 2026b, 2026c,
+2026d); this one treats inference when the linear system is near rank failure. The standard test of
+the title is the subset Anderson--Rubin test with the reduced critical value, defined in the next
+paragraph. The limits concern covariances of the moments that are not of Kronecker product form;
+under Kronecker form the test is valid (Guggenberger, Kleibergen, Mavroeidis and Chen 2012), and
+that result is not in question here.
+
+The rule counterfactual turns out to be a linear minimum-distance problem in raw, unnormalised
+responses (Section~\ref{sec:cf}), so the identification-robust methods of the literature on linear
+instrumental variables apply to it. This paper does not propose a new inference method. The relevant
+statistic is the subset Anderson--Rubin statistic: the Anderson--Rubin objective minimised over the
+coefficients that are not under test. Two critical values compete. The projection value, a chi-square
+quantile with as many degrees of freedom as there are moments, is always valid and is conservative
+when identification is strong. The reduced value subtracts the number of nuisance coefficients; it is
+the correct one under strong identification, and Guggenberger, Kleibergen, Mavroeidis and Chen (2012)
+proved that it remains valid under weak identification when the covariance of the moments has
+Kronecker product form (conditional homoskedasticity).
+
+What happens without Kronecker structure was found by Lee (2014) in the first chapter of his thesis,
+which, as far as we could find, has not appeared as an article. In a model with fixed instruments, normal errors and a known
+general covariance he showed by simulation that the reduced critical value over-rejects when the
+nuisance coefficient is weakly identified, that the quantiles of the statistic approach those of the
+projection value, that every design in which he finds the excess implies autocorrelation of the
+errors, and he asked whether the reduced value is valid with conditional heteroskedasticity only. He
+wrote that the mechanism ``could not be clearly described analytically''. The phenomenon and the
+numerical sharpness of the projection value are his.
+
+The centre of this paper, Sections~\ref{sec:law} to~\ref{sec:open}, treats the main design of that
+chapter analytically. For his two-instrument design at the point of no identification the statistic has a
+closed form and an explicit distribution; the size of the reduced test is an explicit function of one
+parameter, with supremum $P(\chis{2}>3.84)=0.1465$ at nominal 5\%; no critical value below the
+projection value is valid for all covariances, and the same is proved for every even number of
+instruments with one nuisance coefficient (Theorems~1 and~2). A stationary Gaussian process with rotating dynamics produces these
+covariances as long-run covariances (Proposition~3). We prove that such covariances cannot arise from
+serially uncorrelated moments in the two-instrument case, which Lee states with the words ``it can be shown''
+(Proposition~4), and give two partial answers to his open question (Theorem~5, Proposition~6). The
+question itself remains open.
+
+Sections~\ref{sec:cf} and~\ref{sec:inv} are applications to the topic of the series. For the rule
+counterfactual, the projection set has coverage for every rank of the system, and a pair of rank
+statistics, one of which does not depend on the rule, tells apart the two reasons for an
+uninformative answer (Theorems~7 and~8). For tests of whether a structural relation is invariant
+across policy regimes, an accounting identity says how many restrictions invariance imposes and when
+they can be tested at all (Theorem~9, Proposition~10).
+
+Proofs follow the statements. Every number is produced by a program in the accompanying package,
+except those attributed to an independent reading, whose programs are not in the package.
+
+\section{What is known and what is added}\label{sec:known}
+
+\paragraph{Known, and used as such.}
+(a) The phenomenon of Sections~\ref{sec:law} and~\ref{sec:where} is Lee's (2014): over-rejection of the
+reduced value under a general covariance and weak identification, numerical sharpness of the
+projection value for two instruments, block copies of the design for even numbers of instruments, the
+observation that his designs imply autocorrelation, the block symmetry of the covariance under
+conditional heteroskedasticity, and the open question of Section~\ref{sec:open}. All of it is by
+simulation or stated without proof, except the block symmetry, which he derives.
+(b) Lemma~1 (projection) is the standard argument for Anderson--Rubin statistics (Anderson and Rubin
+1949; Dufour 1997; see Stock and Wright 2000 and Dufour and Taamouti 2005).
+(c) Lemma~2 is the Gaussian core of Theorem~1 of Guggenberger et al.\ (2012).
+(d) That an Anderson--Rubin set is bounded exactly when a rank-type condition holds is known in several
+forms (see Dufour and Taamouti 2005; Montiel Olea, Stock and Watson 2021 for one instrument;
+Londschien and B\"uhlmann 2026 for the Kronecker subvector case); that valid sets must be unbounded
+with high probability near non-identification is Dufour (1997, Theorem~3.3 and Corollary~3.4).
+(e) Fieller's (1954) set for a ratio (Appendix~A).
+(f) The idea that stability restrictions across regimes identify parameters is Magnusson and Mavroeidis
+(2014).
+(g) Andrews and Mikusheva (2016) bound the law of minimum-distance statistics by the curvature of the
+null set; at the singular points of the set of matrices of deficient rank their method gives the
+projection value, as they note.
+
+\paragraph{Added, as far as a bounded search shows.}
+The exact law of the statistic in Lee's two-instrument design and the size formula (Theorem~1); the
+proof that the projection value cannot be lowered for all covariances, for two instruments and for
+every even number (Theorems~1 and~2), and a lower bound for square matrices of any size (Appendix~B);
+an explicit stationary design with a formula for the parameter that governs the size
+(Proposition~3); the proof of infeasibility of Lee's two-instrument design under serially uncorrelated
+moments (Proposition~4); a bound valid for every covariance in terms of the probabilities of the two
+sides of the null set (Theorem~5) and a class of non-Kronecker covariances in which the reduced value
+is valid (Proposition~6); the formulation of the rule counterfactual as a rank condition on raw
+responses, with its invariance, and the inequality between the rule-specific and the rule-free rank
+statistic (Lemma~3, Theorem~8\,(c)); the accounting identity for invariance across regimes and
+the condition under which its restrictions are testable (Theorem~9, Proposition~10). Novelty is not
+established; Section~\ref{sec:not} says what was read.
+
+\section{The statistic and two known bounds}\label{sec:stat}
+
+Let $\hat X$ be a $p\times r$ random matrix, $p\ge r$, with $\vecop\hat X\sim N(\vecop X,\Sigma)$ and
+$\Sigma$ known and positive definite (``Gaussian model''). For $w\in\R^r$, $w\neq0$, the vector
+$\hat Xw$ has covariance $\Sigma(w)=(w\tr\otimes I_p)\,\Sigma\,(w\otimes I_p)$, which is positive
+definite. Define
+\[
+\AR(w)=(\hat Xw)\tr\,\Sigma(w)^{-1}\,\hat Xw,\qquad S=\min_{\nrm{w}=1}\AR(w).
+\]
+$\AR$ is homogeneous of degree zero and continuous on the unit sphere, so the minimum is attained.
+For each $w$, $\AR(w)$ is the squared distance, in the metric of $\Sigma$, from $\hat X$ to the linear
+space $\{Z:Zw=0\}$; hence $S$ is the squared distance from $\hat X$ to the set of matrices of rank at
+most $r-1$, a minimum-distance rank statistic of the type of Cragg and Donald (1997). The null
+hypothesis is $\rank X\le r-1$.
+
+In linear instrumental variables with $p$ instruments, a coefficient vector under test and $r-1$
+nuisance coefficients, $\hat X$ is the matrix of sample moments of the instruments with the
+null-restricted residual and with the regressors whose coefficients are not tested; $S$ is the subset
+Anderson--Rubin statistic, that is, the continuously updated objective minimised over the nuisance
+coefficients (Stock and Wright 2000). The \emph{projection value} is the quantile of $\chis{p}$; the
+\emph{reduced value} is the quantile of $\chis{p-r+1}$.
+
+\begin{stmt}{Lemma 1 (projection; known)}
+If $\rank X\le r-1$ then $S$ is stochastically dominated by $\chis{p}$, for every positive definite
+$\Sigma$.
+\end{stmt}
+\begin{pf}{Lemma 1}
+There is a unit vector $w^*$ with $Xw^*=0$. Then $\hat Xw^*\sim N(0,\Sigma(w^*))$, so $\AR(w^*)$ is
+$\chis{p}$, and $S\le\AR(w^*)$.
+\end{pf}
+
+\begin{stmt}{Lemma 2 (Kronecker covariance; known)}
+If $\Sigma=\Sigma_c\otimes\Sigma_r$ with $\Sigma_c$ ($r\times r$, columns) and $\Sigma_r$ ($p\times p$,
+rows) positive definite, and $\rank X\le r-1$, then $S$ is stochastically dominated by $\chis{p-r+1}$.
+\end{stmt}
+\begin{pf}{Lemma 2}
+Replacing $\hat X$ by $\Sigma_r^{-1/2}\hat X\Sigma_c^{-1/2}$ we may take both factors to be identities,
+and then $S=\min_{\nrm w=1}\nrm{\hat Xw}^2$. Rotating rows, the last $p-r+1$ rows of $X$ are zero. Let
+$w$ be a unit vector orthogonal to the first $r-1$ rows of $\hat X$, chosen as a measurable function
+of those rows. Then $\hat Xw=(0,\dots,0,E_2w)$, where $E_2$, the last $p-r+1$ rows, is independent of
+$w$ and has independent standard normal entries. So $\nrm{\hat Xw}^2$ is $\chis{p-r+1}$, and
+$S\le\nrm{\hat Xw}^2$.
+\end{pf}
+
+Lemma~2 is not a new result. Guggenberger et al.\ (2012, Theorem~1) prove that the subset
+Anderson--Rubin test with the reduced value has correct asymptotic size over a parameter space that
+places no restriction on the first stage of the nuisance regressors, under a Kronecker assumption on
+the covariance of the moments; Lemma~2 is the same statement for a Gaussian matrix with known
+covariance, where it has the short proof above. They add that their proof depends crucially on the
+Kronecker structure and that they are ``not aware of any result in the literature proving correct
+asymptotic size of plug-in type subset tests without a Kronecker product assumption''.
+
+\section{The exact law in Lee's design}\label{sec:law}
+
+Lee (2014, Sections~1.4 and~1.5) takes two instruments, one nuisance coefficient, and design matrices
+$Q_1=I$, $Q_2=\eta R$ with $R$ the rotation by a right angle; the covariance he prints (his p.~18) is
+\[
+\begin{pmatrix}(1+\eta^2)I & -\eta R\\ -\eta R\tr & I\end{pmatrix}.
+\]
+Rescaling the first column by $(1+\eta^2)^{-1/2}$ gives unit variances and cross block
+$-\rho R$ with $\rho=\eta/\sqrt{1+\eta^2}$. This is, in other coordinates, the following family, with
+\begin{equation}\label{eq:map}
+L=\frac{1+\rho}{1-\rho}=\bigl(\eta+\sqrt{1+\eta^2}\bigr)^2 .
+\end{equation}
+Let
+\[
+I=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+D=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+F=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The \emph{conformal family} with parameters $s_+,s_->0$ is the law of the $2\times2$ matrix
+\[
+E=u_1I+u_4J+u_2D+u_3F,\qquad u_1,u_4\sim N(0,s_+),\quad u_2,u_3\sim N(0,s_-),
+\]
+all independent; $L=s_+/s_-$. The matrices $u_1I+u_4J$ are the scaled rotations, on which the
+determinant is positive definite; on the span of $D$ and $F$ it is negative definite.
+
+\begin{stmt}{Theorem 1 (two instruments, one nuisance coefficient)}
+Let $\hat X=X+E$ be $2\times2$ with $E$ from the conformal family, and let $S$ be the statistic of
+Section~\ref{sec:stat} for the hypothesis $\det X=0$. Write $a=(a_1,a_4)$ and $b=(b_2,b_3)$ for the
+coordinates of $\hat X$ in the basis $I,J$ and $D,F$.
+\begin{itemize}\itemsep0pt
+\item[(a)] $S=(\nrm a-\nrm b)^2/(s_++s_-)$.
+\item[(b)] At $X=0$, for $c>0$, with $t=\sqrt c$ and $Q$ the standard normal upper tail,
+\[
+P(S>c)=e^{-t^2/2}\Bigl[\tfrac{L}{L+1}e^{-t^2/(2L)}-\tfrac{t\sqrt{2\pi L}}{L+1}Q\bigl(t/\sqrt L\bigr)
++\tfrac{1}{L+1}e^{-Lt^2/2}-\tfrac{t\sqrt{2\pi L}}{L+1}Q\bigl(t\sqrt L\bigr)\Bigr].
+\]
+\item[(c)] At $X=0$, $P(S>c)\to e^{-c/2}=P(\chis2>c)$ as $L\to\infty$.
+\item[(d)] Consequently, for $2\times2$ matrices the smallest critical value that gives level $\alpha$
+for all positive definite covariances and all singular means is the $1-\alpha$ quantile of $\chis2$,
+the projection value.
+\item[(e)] The covariance of the family has Kronecker form if and only if $L=1$.
+\end{itemize}
+\end{stmt}
+
+At nominal 5\% ($c=3.841$) the size of the reduced test at $X=0$ is $0.0035$ at $L=1$, $0.0500$ at
+$L=8.71$, $0.0746$ at $L=19$, $0.1120$ at $L=99$, with limit $0.1465$. In Lee's parametrisation, by
+\eqref{eq:map}, it is $0.0369$, $0.1049$ and $0.1289$ at $\eta=1,4,10$. The formula reproduces the
+simulated quantiles of his Table~1 in the rows without identification: the 0.95 quantiles of the law
+in (b) are $1.6750$, $3.4017$, $5.2106$, $5.6804$ at $\eta=0,1,4,10$, against his $1.66$ to $1.70$,
+$3.37$ to $3.42$, $5.18$ to $5.26$, $5.66$ to $5.70$. Theorem~1 concerns the point $X=0$ of his
+design; the cells of his tables with weak but nonzero identification are not covered by a closed form
+here.
+
+\begin{pf}{Theorem 1}
+(a) A matrix $Z=z_1I+z_4J+z_2D+z_3F$ has $\det Z=z_1^2+z_4^2-z_2^2-z_3^2$, and its squared distance from
+$\hat X$ in the metric of the covariance is $\nrm{a-(z_1,z_4)}^2/s_++\nrm{b-(z_2,z_3)}^2/s_-$. On the
+singular matrices $\nrm{(z_1,z_4)}=\nrm{(z_2,z_3)}=\varrho$. For fixed $\varrho$ the minimum is
+$(\nrm a-\varrho)^2/s_++(\nrm b-\varrho)^2/s_-$, obtained by aligning directions, and minimising over
+$\varrho\ge0$ gives $(\nrm a-\nrm b)^2/(s_++s_-)$, attained at
+$\varrho=(\nrm a/s_++\nrm b/s_-)/(1/s_++1/s_-)\ge0$. $S$ is this distance (Section~\ref{sec:stat}).
+(b) At $X=0$, $R_1=\nrm a/\sqrt{s_+}$ and $R_2=\nrm b/\sqrt{s_-}$ are independent Rayleigh variables
+and $S=(\sqrt LR_1-R_2)^2/(1+L)$. With $s=t\sqrt{1+L}$,
+$P(\sqrt LR_1-R_2>s)=E\exp(-(R_2+s)^2/(2L))$ and
+$P(R_2-\sqrt LR_1>s)=E\exp(-(\sqrt LR_1+s)^2/2)$; completing the square in each integral against the
+density $xe^{-x^2/2}$ gives the two lines.
+(c) $S\to R_1^2$ almost surely, and $R_1^2$ is $\chis2$.
+(d) By Lemma~1 no larger value is needed; by (c) no smaller constant has level $\alpha$ for all $L$.
+(e) For $L=1$ the covariance is a multiple of the identity. For any Kronecker covariance
+$\trace(\Sigma\Qd)=0$ by Proposition~4 below, while the family has $\trace(\Sigma\Qd)=4(s_+-s_-)$.
+\end{pf}
+
+\paragraph{Why the reduced value fails.} When $L$ is large the noise lies almost entirely in the
+two-dimensional space of scaled rotations. Every nonzero element of that space is nonsingular, with
+both singular values equal to its norm, so the distance to the singular matrices is the full norm of
+the noise, a $\chis2$ variable, and no direction $w$ is cheap. Under a Kronecker covariance, by
+contrast, the nearest singular matrix is reached by removing the smallest singular value only.
+
+\begin{stmt}{Theorem 2 (even numbers of instruments, one nuisance coefficient)}
+Let $p=2m$ and let $\hat X$ be the $p\times2$ matrix formed by stacking $m$ independent $2\times2$
+blocks from the conformal family with $s_++s_-=1$ and ratio $L$, with mean zero. Identify $\R^2$ with
+the complex numbers, and write the action of block $j$ on a unit vector $z$ as
+$z\mapsto p_jz+m_j\bar z$, with $p_j,m_j$ independent complex normal, $E|p_j|^2=2L/(L+1)$,
+$E|m_j|^2=2/(L+1)$. Then
+\[
+S=\sum_{j=1}^m\bigl(|p_j|^2+|m_j|^2\bigr)-2\Bigl|\sum_{j=1}^mp_j\bar m_j\Bigr| ,
+\]
+and as $L\to\infty$, $S$ converges in distribution to $\chis{p}$. Hence the size of the
+reduced test tends to $P(\chis{p}>c_{p-1})$, where $c_{p-1}$ is the $\chis{p-1}$ quantile ($0.1465$,
+$0.0986$, $0.0862$ for $p=2,4,6$ at nominal 5\%), and for every even $p$ the projection value is the
+smallest critical value valid for all covariances.
+\end{stmt}
+\begin{pf}{Theorem 2}
+For a block of the family the covariance of $Ew$ is $(s_++s_-)\nrm w^2I_2$, so for the stacked matrix
+$\Sigma(w)=\nrm w^2I_p$ and $\AR(w)=\nrm{\hat Xw}^2$ on the unit circle. Block $j$ contributes
+$|p_jz+m_j\bar z|^2=|p_j|^2+|m_j|^2+2\,\mathrm{Re}(p_j\bar m_jz^2)$ for $|z|=1$. Summing over $j$ and
+minimising over $z^2$ on the unit circle gives the formula. As $L\to\infty$, $m_j\to0$ and
+$S\to\sum_j|p_j|^2$, and the $|p_j|^2$ are independent with limit law $\chis2$.
+\end{pf}
+
+Theorem~2 covers Lee's Table~3 (block copies of his design for $4$, $6$, $10$ and $30$ instruments at
+$\eta=20$): the law above gives 0.95 quantiles $9.29$, $12.37$, $18.01$, $43.33$ (two million
+draws from the closed form; simulation error in the second decimal), against his simulated $9.28$, $12.36$, $18.05$, $43.45$. Those values lie
+between the quantiles of $\chis{p-1}$ and $\chis{p}$; Theorem~2 proves that the limit in $\eta$ is the
+$\chis p$ quantile. The limits are approached slowly: for $p=4$ the size of the reduced test is
+$0.046$ at $L=19$ and $0.072$ at $L=99$. An independent reading of the proofs found the same
+limit by a different route and computed, for $4\times2$ and $6\times2$ matrices with covariance
+concentrated near the matrices $[t,\mathcal Jt]$, $\mathcal J$ a complex structure, rejection
+frequencies $0.0879$ and $0.0784$ at the reduced value and $0.0443$, $0.0442$ at the projection value.
+
+\paragraph{Odd numbers of instruments: open.} For an odd number of instruments and one nuisance
+coefficient we do not know whether the projection value is the smallest universal one. Lee's Table~4
+(three instruments: $7.37$, against $5.99$ and $7.81$) does not reach it, and he obtains an excess
+there only by making one instrument nearly uninformative. A $p$-dimensional space of $p\times2$
+matrices $[t,\mathcal Jt]$ in which every nonzero element has rank two requires a linear map
+$\mathcal J$ without real eigenvector, hence $p$ even; this explains why the construction of
+Theorem~2 is not available for odd $p$, and it proves nothing about odd $p$.
+
+For square matrices of size $n$ with $n-1$ nuisance coefficients, Appendix~B shows that the
+supremum of $P(S>c)$ over covariances is at least $P(\chis{\rho(n)}>c)$ with $\rho(n)$ the
+Radon--Hurwitz number, so that the projection value is the smallest universal one for $n=2,4,8$. This
+is a different direction from Lee's Tables~3 and~4, which keep one nuisance coefficient.
+
+\section{Where such covariances come from}\label{sec:where}
+
+\begin{stmt}{Proposition 3 (a stationary design)}
+Let $z_t\in\R^2$ and $u_t=(\varepsilon_t,W_t)\in\R^2$ be independent Gaussian processes
+\[
+z_t=a_zR_\omega z_{t-1}+\eta_t,\qquad u_t=a_uR_\omega u_{t-1}+e_t,
+\]
+with $R_\omega$ the rotation by the angle $\omega$, $0\le a_z,a_u<1$, and independent standard normal
+innovations. Then $T^{-1/2}\sum_tu_tz_t\tr$ is asymptotically normal with mean zero and a covariance of
+the conformal family with
+\[
+L=1+\frac{4q\sin^2\omega}{(1-q)^2},\qquad q=a_za_u .
+\]
+In the linear model $y_t=W_t\gamma+\varepsilon_t$ with instruments $z_t$ all moment conditions hold
+and the instruments are irrelevant; the statistic $S$ computed with the true long-run covariance has
+the limit law of Theorem~1\,(b). At nominal 5\% the reduced test rejects in the limit with
+probability $0.077$ for $a_z=a_u=0.8$, $\omega=\pi/2$ ($L=20.8$) and $0.111$ for $a_z=a_u=0.9$,
+$\omega=\pi/2$ ($L=90.8$).
+\end{stmt}
+\begin{pf}{Proposition 3}
+The autocovariances are $\Gamma_z(s)=a_z^{|s|}R_\omega^s/(1-a_z^2)$ and
+$\Gamma_u(s)=a_u^{|s|}R_\omega^s/(1-a_u^2)$. By independence the long-run covariance of
+$\vecop(u_tz_t\tr)$ is $\sum_s\Gamma_z(s)\otimes\Gamma_u(s)$, proportional to
+$\sum_sq^{|s|}R_\omega^s\otimes R_\omega^s$. The map $X\mapsto R_\omega^sXR_\omega^{s\top}$ fixes $I$
+and $J$ and rotates the plane of $D,F$ by the angle $2s\omega$, so the symmetrised sum is
+$\sum_sq^{|s|}=(1+q)/(1-q)$ on the span of $I,J$ and
+$\sum_sq^{|s|}\cos2s\omega=(1-q^2)/(1-2q\cos2\omega+q^2)$ on the span of $D,F$. The ratio is
+$(1-2q\cos2\omega+q^2)/(1-q)^2=1+4q\sin^2\omega/(1-q)^2$. The central limit theorem for products of
+independent stationary Gaussian autoregressions with summable autocovariances is standard; we use it
+without proof.
+\end{pf}
+
+At a right angle, $L=((1+q)/(1-q))^2$. Proposition~3 is stated for the true long-run covariance; with
+an estimated one the statement requires a consistent estimator, and that case was not simulated. With
+$T=2000$, 20{,}000 replications and the known covariance the rejection frequencies are $0.0777$ and
+$0.1123$.
+
+\begin{stmt}{Proposition 4 (balance identity)}
+Let $\Qd$ be the symmetric $4\times4$ matrix with $\vecop(X)\tr\Qd\vecop(X)=2\det X$ for $2\times2$
+matrices $X$. If $\Sigma$ is a nonnegative combination of matrices
+$\vecop(uz\tr)\vecop(uz\tr)\tr$, in particular if it is the covariance of serially uncorrelated
+moments $u_tz_t\tr$, or of Kronecker form, then $\trace(\Sigma\Qd)=0$. For the conformal family
+$\trace(\Sigma\Qd)=4(s_+-s_-)$. Hence no covariance of the conformal family with $L\ne1$, that is, none
+of Lee's two-instrument designs with $\eta\neq0$, can arise from serially uncorrelated moments.
+\end{stmt}
+\begin{pf}{Proposition 4}
+$\trace\bigl(\vecop(uz\tr)\vecop(uz\tr)\tr\Qd\bigr)=2\det(uz\tr)=0$. For the family,
+$\trace(\Sigma\Qd)=E\,2\det E=2(2s_+-2s_-)$.
+\end{pf}
+
+Lee (2014, Section~1.6) derives that with conditional heteroskedasticity and no autocorrelation every
+block of the covariance over instruments is symmetric, and writes that ``it can be shown that'' his
+designs are not feasible under that symmetry. Proposition~4 is a proof of that assertion for two
+instruments and one nuisance coefficient; the symmetry is his.
+
+\paragraph{Three classes of covariance.} (S) \emph{Separable}: nonnegative combinations of
+$h\otimes zz\tr$ with $h$ positive semidefinite; this is what independent observations with
+conditional heteroskedasticity produce. (B) \emph{Block-symmetric}: every block over instruments is
+symmetric; this is the property Lee derives for conditional heteroskedasticity without autocorrelation. (T) \emph{Balanced}:
+$\trace(\Sigma\Qd)=0$, for $2\times2$ only. Always $S\subseteq B$. For $2\times2$, $B=T$: the only
+off-diagonal block is the covariance between the two columns, it is symmetric if and only if
+$\mathrm{Cov}(\hat X_{11},\hat X_{22})=\mathrm{Cov}(\hat X_{21},\hat X_{12})$, and
+$\trace(\Sigma\Qd)=2[\mathrm{Cov}(\hat X_{11},\hat X_{22})-\mathrm{Cov}(\hat X_{12},\hat X_{21})]$. For two
+or three instruments and one nuisance coefficient also $S=B$: block symmetry is invariance of
+$\Sigma$ under partial transposition, so the partial transpose is positive semidefinite, and by the
+theorem of Horodecki, Horodecki and Horodecki (1996) for dimensions $2\times2$ and $2\times3$ such a
+matrix is a sum of products of positive semidefinite Hermitian matrices; taking real parts and
+averaging with the partial transpose gives a real decomposition. This argument is due to an
+independent reading of the proofs; of the cited theorem we verified the statement in the abstract of
+the paper and did not read the proof. For four or more instruments, or two or more nuisance
+coefficients, $S$ may be smaller than $B$.
+
+\section{Lee's open question}\label{sec:open}
+
+\begin{stmt}{Open question (Lee 2014, Sections 1.6 and 1.7)}
+Is the reduced critical value valid under conditional heteroskedasticity without autocorrelation? In
+the notation of Section~\ref{sec:stat}: if $\Sigma$ is separable and $\rank X\le r-1$, is $S$
+stochastically dominated by $\chis{p-r+1}$? Such a covariance is block-symmetric; the same question
+can be asked for the block-symmetric class, which coincides with the separable one for two or three
+instruments and one nuisance coefficient (Section~\ref{sec:where}) and may be larger otherwise.
+\end{stmt}
+
+Lee writes that his simulation results suggest that the answer might be positive. We have neither a
+proof nor a counterexample. For $2\times2$ the question is whether $S$ is dominated by $\chis1$ at
+every singular mean for every balanced covariance (the balanced class is the separable class by the
+theorem cited in Section~\ref{sec:where}). Two partial results follow.
+
+\begin{stmt}{Theorem 5 (a bound for every covariance; square case)}
+Let $\hat X$ be an $n\times n$ Gaussian matrix with positive definite covariance and singular mean,
+$S$ the statistic for $\det X=0$, $\pi_+=P(\det\hat X>0)$ and $a=|\Phi^{-1}(\pi_+)|$. Then for every
+$c>0$, with $t=\sqrt c$,
+\[
+P(S>c)\le Q(t-a)+Q(t+a).
+\]
+In particular, if the two sides of the set of singular matrices have probability $1/2$ each, $S$ is
+stochastically dominated by $\chis1$. This holds whenever a linear map preserves the law of $\hat X$
+and reverses the sign of the determinant: (i) Kronecker covariance and any singular mean; (ii)
+independent rows with arbitrary covariances and one row of mean zero.
+\end{stmt}
+\begin{pf}{Theorem 5}
+In whitened coordinates $x\sim N(\mu,I)$ and $S$ is the squared Euclidean distance from $x$ to
+$V=\{g=0\}$, $g$ the determinant. Let $A_-=\{g\le0\}$ and $A_+=\{g\ge0\}$. For a point with $g>0$ the
+nearest point of the closed set $A_-$ lies on its boundary, which is contained in $V$, and
+$V\subseteq A_-$; so the distance to $V$ equals the distance to $A_-$, and likewise on the other side.
+Hence $P(S>t^2)=[1-P(d(x,A_-)\le t)]+[1-P(d(x,A_+)\le t)]$. By the Gaussian isoperimetric inequality
+(Borell 1975; Sudakov and Tsirelson 1974), a set of Gaussian measure $\Phi(\beta)$ has
+$t$-enlargement of measure at least $\Phi(\beta+t)$. $V$ has measure zero, so the two sets have
+measures $\Phi(\beta)$ and $\Phi(-\beta)$ with $|\beta|=a$, and
+$P(S>t^2)\le Q(t+\beta)+Q(t-\beta)$. For (i), after whitening reflect across the left null direction
+of the mean; for (ii), change the sign of the row with mean zero.
+\end{pf}
+
+The argument uses only that the null set is the zero set of a continuous function. The bound is not
+sharp and does not answer the question: for the conformal family at $X=0$, $\pi_+=L/(L+1)$ and the
+bound is $0.3765$ at $L=19$, against the exact $0.0746$; in the balanced class $\pi_+$ need not be
+$1/2$ (in the limit of balanced covariances whose variances in the coordinates $I,J,D,F$, after a
+change of basis that keeps the determinant, tend to $(2,0,1,1)$, at
+$X=0$, $\pi_+=1-1/\sqrt3=0.4226$ and the bound is $0.0544$ at nominal $0.05$). Theorem~5 bounds the
+possible excess by the imbalance of the two sides.
+
+\begin{stmt}{Proposition 6 (independent rows)}
+Let $\hat X$ be a $p\times r$ Gaussian matrix, $p\ge r$, with independent rows, row $i$ distributed
+$N(\mu_i,h_i)$ with arbitrary positive definite $h_i$, and suppose $\mu_i=0$ for all but at most
+$r-1$ rows. Then $S$ is stochastically dominated by $\chis{p-r+1}$. The same holds after any fixed
+invertible transformation of the rows, that is, for covariances $\sum_ih_i\otimes g_ig_i\tr$ with
+$g_1,\dots,g_p$ a basis.
+\end{stmt}
+\begin{pf}{Proposition 6}
+For independent rows the covariance of $\hat Xw$ is diagonal with entries $w\tr h_iw$, so
+$\AR(w)=\sum_i(x_i\tr w)^2/(w\tr h_iw)$ with $x_i$ the rows. Let $\mathcal I$ be a set of $r-1$ rows
+containing all rows with nonzero mean, and let $w$ be a unit vector orthogonal to $x_i$,
+$i\in\mathcal I$, a measurable function of those rows. The remaining $p-r+1$ rows are independent of
+$w$ and have mean zero, so given $w$ the terms $(x_i\tr w)^2/(w\tr h_iw)$, $i\notin\mathcal I$, are
+independent $\chis1$ variables. Hence $S\le\AR(w)\sim\chis{p-r+1}$. Row transformations do not change
+$S$.
+\end{pf}
+
+The covariance in Proposition~6 is separable and not Kronecker unless the $h_i$ are proportional. It
+covers instrumental-variable moments with mutually orthogonal instruments, for example group
+indicators, and arbitrary heteroskedasticity across groups, at means with enough zero rows; in
+particular at $X=0$. In the $2\times2$ balanced class it is a one-parameter subfamily.
+
+\paragraph{Numerical evidence (computed only).} Our programs: 16 balanced $2\times2$ covariances, the
+zero mean and eighteen singular means each (six directions at distances 1, 3 and 8), 30{,}000 draws: at the zero mean rejection between $0.0022$ and
+$0.0034$; the largest cell is $0.0539$ with standard error $0.0013$, three standard errors above
+$0.05$ as the largest of many cells. Sixty random separable designs each for two and three moments:
+two designs were flagged by the search and both were artefacts of the minimisation (covariance
+factors five orders of magnitude apart); recomputed with a finer minimiser they give $0.050$ to
+$0.052$ with standard error $0.0015$; further cells of those logs between $0.054$ and $0.055$, with
+standard error $0.0022$ (10{,}000 draws), were not recomputed. A scan of $2\times2$ designs
+with independent rows, both of nonzero mean (500 cells, 100{,}000 draws, standard error $0.0007$) gives at
+most $0.0513$ for variance ratios up to 100. At ratio 10{,}000 its grid of directions is too coarse
+(five cells show $0.058$ to $0.059$); with a refined minimiser the largest of the 125 cells is
+$0.0516$, and those five cells and the three largest of the refined run, re-simulated with
+400{,}000 draws, give at most $0.0505$ (standard error $0.0003$). An independent reading ran larger scans, which are not in the
+package: 736 cells for $2\times2$ with 100{,}000 draws (largest $0.0503$); four configurations with
+twenty million draws ($0.04983$ to $0.05008$, standard error $0.00005$); 90 separable designs each
+for two, three and four instruments with one nuisance coefficient (five largest cells re-simulated
+with 400{,}000 draws: $0.0487$ to $0.0499$). In every design of these larger scans the rejection probability rises to
+$0.05$ from below as the mean moves away from zero and does not cross it within sampling error.
+With two nuisance coefficients the same reading scanned 40 separable designs each for three, four and five
+instruments, 120 cells each with 20{,}000 draws (standard error $0.0015$): the largest rejection
+frequencies are $0.0484$, $0.0531$ and $0.0513$; the value $0.0531$, two standard errors above
+$0.05$ as the largest of 120 cells, was not re-simulated.
+Simulation cannot decide an excess of order $10^{-4}$. Not covered by our programs: two or more nuisance
+coefficients; estimated covariances; block-symmetric covariances that are not separable.
+
+\section{Application: the counterfactual under a new rule}\label{sec:cf}
+
+\paragraph{Setting.} Dates $1,\dots,H$ for the policy instrument, a stacked outcome path
+$y\in\R^{q}$, and $k$ policy experiments (policy shocks, or instruments for them):
+\[
+z=z_0+Bv,\qquad y=y_0+Av,\qquad v\in\R^k,
+\]
+with $H\ge k$ throughout. The counterfactual rule is $z=Ky+d$, with $K$ ($H\times q$) and $d$ chosen by
+the analyst, and the target is $\theta=\ell\tr y$ for a given $\ell\ne0$, evaluated at the $v$ that
+makes the rule hold. Write $x=(y;z)$, $x_0=(y_0;z_0)$, $G=[A;B]$, $\Pi=[x_0,G]$, $R=[-K,I_H]$,
+$\Lambda=[\ell\tr,0]$, $T=[R;\Lambda]$ (of full row rank), $C=RG=B-KA$ and $b=d-Rx_0$. The
+\emph{attainable set} is
+\[
+\Theta(\Pi)=\{\Lambda(x_0+Gv):v\in\R^k,\ R(x_0+Gv)=d\}.
+\]
+It is empty if $b\notin\mathrm{range}\,C$; if $b\in\mathrm{range}\,C$ it is one point when
+$\ker C\subseteq\ker\Lambda G$ and the whole line otherwise (the solutions of $Cv=b$ are $v_0+u$,
+$u\in\ker C$, and $u\mapsto\Lambda Gu$ is zero or onto). If $H=k$ and $C$ is nonsingular,
+$\Theta=\{\Lambda x_0+\Lambda GC^{-1}b\}$. What is kept from McKay and Wolf (2023): linearity,
+invariance of private behaviour given the instrument path, valid experiments. What is dropped: any
+requirement that $C$ be nonsingular or well conditioned, or that the experiments be strongly or
+separately identified. Not covered: rules that the experiments cannot implement exactly
+(Section~\ref{sec:not}).
+
+\begin{stmt}{Lemma 3 (rank form and invariance)}
+For $\theta_0\in\R$ let $N(\theta_0)=T\Pi-(d;\theta_0)e_1\tr$, an $(H+1)\times(k+1)$ matrix.
+(a) $\theta_0\in\Theta$ if and only if $N(\theta_0)w=0$ for some $w=(w_0;w_1)$ with $w_0\neq0$.
+(b) If $H=k$ and $C$ is nonsingular, $\det N(\theta_0)=(-1)^k\det(C)(\theta-\theta_0)$.
+(c) For every nonsingular $k\times k$ matrix $M$, replacing $G$ by $GM$ leaves $\Theta$ unchanged and
+replaces $N(\theta_0)$ by $N(\theta_0)\,\mathrm{diag}(1,M)$.
+\end{stmt}
+\begin{pf}{Lemma 3}
+(a) $N(\theta_0)(1;v)=T(x_0+Gv)-(d;\theta_0)$, and null vectors with $w_0\ne0$ can be rescaled to
+$w_0=1$. (b) $N(\theta_0)=\bigl[\begin{smallmatrix}-b&C\\ \Lambda x_0-\theta_0&\Lambda G\end{smallmatrix}\bigr]$;
+subtracting $\Lambda GC^{-1}$ times the first $H$ rows from the last row gives the last row
+$(\theta-\theta_0,0)$, and moving the first column to the last place costs $(-1)^k$. (c)
+$T[x_0,GM]=T\Pi\,\mathrm{diag}(1,M)$ and $e_1\tr\mathrm{diag}(1,M)=e_1\tr$.
+\end{pf}
+
+By (c), raw moments can be used: if an experiment is measured through an instrument whose covariance
+with the data is an unknown multiple of the response, the rescaled columns define the same $\Theta$.
+No first-stage normalisation is needed, the experiments need not be separately identified, and a weak
+instrument and an ill-conditioned rule are both small singular values of the one matrix $C$. A
+matrix $N(\theta_0)$ can have a null vector with $w_0=0$ at a value that is not attainable; the
+statistic below tests the necessary condition $\rank N(\theta_0)\le k$, which can only enlarge the
+sets.
+
+\paragraph{Statistic and sets.} Let $\hat\Pi$ be an estimator with
+$\sqrt n(\vecop\hat\Pi-\vecop\Pi)\sim N(0,\Sigma_\Pi)$, $\Sigma_\Pi$ known and positive definite
+(Gaussian model), and $\hat N(\theta_0)=T\hat\Pi-(d;\theta_0)e_1\tr$. Let $S(\theta_0)$ be the
+statistic of Section~\ref{sec:stat} for the matrix $\sqrt n\hat N(\theta_0)$, with $p=H+1$, $r=k+1$,
+and $\mathrm{CS}(c)=\{\theta_0:S(\theta_0)\le c\}$. Further let
+\begin{align*}
+\AR_C(u)&=n(\hat Cu)\tr[R\Sigma_G(u)R\tr]^{-1}\hat Cu, & S_C&=\min_{\nrm u=1}\AR_C(u),\\
+\AR_G(u)&=n(\hat Gu)\tr\Sigma_G(u)^{-1}\hat Gu, & S_G&=\min_{\nrm u=1}\AR_G(u),
+\end{align*}
+where $\Sigma_G(u)$ is the covariance of $\sqrt n\hat Gu$. $S_C$ is a rank statistic of the matrix of
+the linear system and depends on the rule; $S_G$ is a rank statistic of the responses and does not.
+
+\begin{stmt}{Theorem 7 (projection set)}
+Gaussian model, $H\ge k$. For every $\Pi$, whatever the ranks of $G$ and $C$, and every
+$\theta\in\Theta(\Pi)$,
+\[
+P\bigl(\theta\in\mathrm{CS}(\chis{H+1,1-\alpha})\bigr)\ge1-\alpha .
+\]
+Asymptotic version: let a class of laws be such that every subsequence of every sequence $P_n$ in the
+class has a further subsequence along which $\Sigma_{P_n}\to\Sigma$ positive definite,
+$\sqrt n(\vecop\hat\Pi-\vecop\Pi_{P_n})\to N(0,\Sigma)$ in distribution and
+$\hat\Sigma-\Sigma_{P_n}\to0$ in probability. Then
+$\liminf_n\inf_P\inf_{\theta\in\Theta(\Pi_P)}P(\theta\in\mathrm{CS}_n(\chis{H+1,1-\alpha}))\ge1-\alpha$,
+where $\mathrm{CS}_n$ uses $\hat\Sigma$.
+\end{stmt}
+\begin{pf}{Theorem 7}
+Gaussian model: Lemma~3\,(a) and Lemma~1. Asymptotic version: take a sequence $(P_n,\theta_n)$
+approaching the liminf and a further subsequence along which the unit null vectors $w^*_n$ converge
+to some $w$ and the three conditions hold. Then
+$\sqrt nT(\hat\Pi-\Pi_{P_n})w^*_n\to N(0,T\Sigma(w)T\tr)$ and
+$T\hat\Sigma(w^*_n)T\tr\to T\Sigma(w)T\tr$, positive definite, so $\AR(\theta_n,w^*_n)$ converges in
+distribution to $\chis{H+1}$, and $S\le\AR$.
+\end{pf}
+
+Coverage is for each attainable value separately; when the attainable set is a line the set does not
+cover all of it at once. Theorem~7 is the standard projection argument; what is specific is the
+object, a null-vector condition on raw moments that includes the baseline $x_0$, so that no rank or
+strength condition and no normalisation enters. The asymptotic version takes joint asymptotic
+normality of the raw moments as an assumption. If the covariance of $\vecop\hat\Pi$ is of Kronecker
+form, the critical value can be lowered to the $\chis{H+1-k}$ quantile by Lemma~2. Without Kronecker
+structure it cannot in general: for $q=H=k=1$ with an estimated baseline, $\sqrt n\hat N(\theta_0)$ is
+a $2\times2$ Gaussian matrix whose covariance can be any positive definite matrix, and by Theorem~1
+the set with the $\chis1$ quantile, the direct analogue of Fieller's set, can have coverage
+arbitrarily close to $1-P(\chis2>3.84)=0.8535$ at nominal $0.95$.
+
+\begin{stmt}{Theorem 8 (shape, boundedness, and the two reasons for an uninformative set)}
+Parts (a) to (c) hold for any sample and any positive definite matrix used as covariance; part (d) is
+for the Gaussian model.
+\begin{itemize}\itemsep0pt
+\item[(a)] For $w_0\neq0$ the set $\{\theta_0:\AR(\theta_0,w)\le c\}$ is a bounded closed interval,
+possibly empty; $\mathrm{CS}(c)$ is the union of these intervals, or the whole line if the minimum
+over $w_0=0$ is at most $c$.
+\item[(b)] $S(\theta_0)\to S_C$ as $|\theta_0|\to\infty$. Hence $\mathrm{CS}(c)$ is bounded if $S_C>c$
+and contains $\{|\theta_0|\ge M\}$ for some $M$ if $S_C<c$.
+\item[(c)] $S_C\le S_G$ for every rule $K$, and $S_G$ does not depend on $K$, $d$, $\ell$.
+\item[(d)] If $Cu_0=0$ for some $u_0\ne0$, then $P(\mathrm{CS}(c)\text{ is unbounded})\ge P(\chis H<c)$.
+\end{itemize}
+\end{stmt}
+\begin{pf}{Theorem 8}
+(a) $\hat N(\theta_0)w=g-w_0\theta_0e$ with $g=(T\hat\Pi-(d;0)e_1\tr)w$ and $e$ the last unit vector, so
+$\AR$ is a quadratic in $\theta_0$ with positive leading coefficient when $w_0\neq0$, and does not
+depend on $\theta_0$ when $w_0=0$.
+(b) The matrices $T\Sigma(w)T\tr$ have eigenvalues bounded above and below on the sphere. Let
+$|\theta_{0j}|\to\infty$ with minimisers $w_j$. Since $S(\theta_0)$ is at most the minimum over
+$w_0=0$, which is bounded, $\nrm{\hat N(\theta_{0j})w_j}$ is bounded, hence so is $w_{0j}\theta_{0j}$,
+and $w_{0j}\to0$. Along a subsequence $w_j\to(0;u)$ and $w_{0j}\theta_{0j}\to\tau$, and
+$S(\theta_{0j})\to n(T\hat Gu-\tau e)\tr[T\Sigma_G(u)T\tr]^{-1}(T\hat Gu-\tau e)\ge\AR_C(u)\ge S_C$,
+because minimising $(g-\tau e)\tr W^{-1}(g-\tau e)$ over $\tau$ gives $g_1\tr W_{11}^{-1}g_1$ for the
+first $H$ coordinates. Conversely, with $u$ and $\tau$ attaining $S_C$, take $w=(\epsilon;u)$
+normalised and $\theta_0=\tau/\epsilon$, $\epsilon\to0$ of either sign; then $\AR(\theta_0,w)\to S_C$.
+If $\tau=0$ take $w=(0;u)$, for which $\AR$ does not depend on $\theta_0$ and equals $S_C$.
+(c) For positive definite $\Sigma_G$ and any vector $g$,
+$g\tr R\tr(R\Sigma_GR\tr)^{-1}Rg\le g\tr\Sigma_G^{-1}g$ (the left side is the squared length of the
+projection of $\Sigma_G^{-1/2}g$ on the range of $\Sigma_G^{1/2}R\tr$). Take minima over $u$.
+(d) $\AR_C(u_0)$ is $\chis H$ and $S_C\le\AR_C(u_0)$; use (b).
+\end{pf}
+
+On the event $S_C=c$ the set can be bounded or not; in the Gaussian model that event has probability
+zero. Parts (a), (b) and (d) extend the known boundedness results to a general covariance and
+identify the matrix as $C=B-KA$. Part (c) is the statement specific to policy rules, and we have not
+found it elsewhere. $S_G$ small means that the experiments are weak or collinear, and then the set is
+unbounded for every rule. $S_G$ large with $S_C$ small means that the data identify the experiments
+well and the counterfactual is uninformative because of this rule: a combination of the experiments
+nearly satisfies the homogeneous rule $z=Ky$, so the rule does not pin down how much of it is needed.
+By (d), when $C$ is singular the projection set is unbounded with probability above $1-\alpha$, which
+is what any valid set must do (Dufour 1997).
+
+\paragraph{Worked example.} One outcome date, one instrument date, one experiment. Estimates
+$y_0=1$, $z_0=0$, $A=-1$, $B=1$, independent, each with standard error $0.2$; $S_G=50$ for every rule.
+Rule $z=0.5y$: $\hat C=1.5$, plug-in $\theta=0.667$, $S_C=45$; delta-method interval $[0.277,1.056]$,
+projection set $[0.152,1.140]$, reduced set $[0.261,1.047]$ (the covariance is Kronecker here, so the
+reduced set is valid). Rule $z=-0.9y$: $\hat C=0.1$, plug-in $\theta=10$, $S_C=0.138$, below both
+critical values; the delta-method interval is $[-40.2,60.2]$, and both Anderson--Rubin sets are
+unbounded, the projection set being the complement of about $(-0.62,1.28)$ and the reduced set the
+complement of about $(-1.26,1.66)$. The data are informative and still say only where the
+counterfactual outcome is not; the reason is the rule, not the experiment.
+
+\paragraph{What to use.} (1) Valid for every rank and every covariance (Gaussian model; asymptotically
+under the conditions of Theorem~7): $\mathrm{CS}(\chis{H+1,1-\alpha})$, computed from raw moments. (2) Valid when the covariance of $\vecop\hat\Pi$ is Kronecker: $\mathrm{CS}(\chis{H+1-k,1-\alpha})$.
+(3) Report $S_G$ and $S_C$ with the set. (4) Not valid in general: the reduced value with a
+non-Kronecker covariance, in particular with serially dependent moments; the delta method near rank
+failure. Two-step procedures that are valid for general covariances and less conservative than (1)
+under strong identification exist (Andrews 2017; Guggenberger, Kleibergen and Mavroeidis 2024); they
+are not analysed here.
+
+\section{Application: testing invariance across policy regimes}\label{sec:inv}
+
+\paragraph{Setting.} Known regimes $j=1,\dots,J$, periods under different policy rules. A structural
+restriction linear in $\beta\in\R^m$ with $k$ moment conditions per regime:
+$a_j-B_j\beta=0$, where $a_j\in\R^k$ and $B_j$ ($k\times m$) are raw regime moments, and
+$M_j=[a_j,B_j]$. The restriction is maintained within each regime ($a_j\in\mathrm{range}\,B_j$), with
+solution $\beta_j$ and $K_j=\ker B_j$. \emph{Invariance} is the hypothesis $H_0$ that one $\beta$
+solves all regimes. A policy change alters the law of the data and with it $B_j$ and $a_j$ while
+leaving $\beta$; a change of $\beta$ itself is a failure of invariance. Gaussian model of this
+section: the estimate of $[M_1;M_2]$ is normal with mean $[M_1;M_2]$ and a known positive definite
+covariance. Not covered: unknown break dates, nonlinear restrictions.
+
+\begin{stmt}{Theorem 9 (what invariance restricts)}
+Two regimes.
+(a) $H_0$ holds if and only if $\beta_1-\beta_2\in K_1+K_2$.
+(b) Under $H_0$ the common $\beta$ is unique if and only if $K_1\cap K_2=\{0\}$.
+(c) Given $(B_1,B_2)$, $H_0$ imposes exactly
+$\rank B_1+\rank B_2-\rank[B_1;B_2]=m-\dim(K_1+K_2)$ restrictions on $(a_1,a_2)$.
+For $J$ regimes the statement holds in iterated form: with $L_j=K_1\cap\dots\cap K_j$, $H_0$ holds if
+and only if for each $j\ge2$ the first $j-1$ regimes have a common $\beta^{(j-1)}$ and
+$\beta_j-\beta^{(j-1)}\in L_{j-1}+K_j$; the number of restrictions is
+$\sum_j\rank B_j-\rank[B_1;\dots;B_J]$. The pairwise condition is not sufficient.
+\end{stmt}
+\begin{pf}{Theorem 9}
+(a) A common $\beta$ is a point of $(\beta_1+K_1)\cap(\beta_2+K_2)$, that is,
+$\beta_1-\beta_2=\kappa_2-\kappa_1$ with $\kappa_j\in K_j$. (b) The intersection is an affine space with
+direction $K_1\cap K_2$. (c) Given the $B_j$, the admissible $(a_1,a_2)$ form
+$\mathrm{range}\,B_1\times\mathrm{range}\,B_2$; those satisfying $H_0$ form the range of $[B_1;B_2]$.
+With $\rank B_j=m-\dim K_j$ and $\rank[B_1;B_2]=m-\dim(K_1\cap K_2)$ the difference is
+$m-\dim(K_1+K_2)$. The iterated form follows by applying (a) to the pooled first $j-1$ regimes and
+regime $j$. Counterexample to the pairwise condition: $m=2$, $k=1$, three regimes with solution sets
+$\{\beta^{(1)}=0\}$, $\{\beta^{(2)}=0\}$, $\{\beta^{(1)}+\beta^{(2)}=1\}$; every pair has a common point, the
+three have none.
+\end{pf}
+
+Consequences. A change of $\beta$ in a direction of $K_1+K_2$ leaves the regime moments at a point
+of the null: no test based on the regime moments has power against it. If one regime is
+uninformative ($B_j=0$, policy unpredictable), invariance has no testable content. Every dimension
+of $\beta$ that only the pooling of regimes identifies, the idea of Magnusson and Mavroeidis (2014),
+is a dimension in which the invariance being used cannot be checked. If the policy change does not
+move the first stage ($B_1=B_2$), $H_0$ says only that $a_1=a_2$ on the range of $B$: stability of the
+reduced form is then all that invariance says, the situation of Lind\'e (2001) and Rudebusch (2005).
+
+\begin{stmt}{Proposition 10 (when the restrictions are testable)}
+Let $\delta=\dim(K_1\cap K_2)$. For regime-wise specified moments,
+$\rank[M_1;M_2]=m-\delta+\mathbf 1\{H_0\text{ false}\}$.
+(a) If $\delta=0$, the null set is closed among regime-wise specified moments, so every violation of
+$H_0$ is at positive distance from it, and the count of Theorem~9\,(c) is the number of testable
+restrictions.
+(b) If $\delta>0$, every violation of $H_0$ lies in the closure of the null set, and in the Gaussian
+model no test of level $\alpha$ for $H_0$ has power above $\alpha$ against any violation, although
+the count of Theorem~9\,(c) may be positive.
+\end{stmt}
+\begin{pf}{Proposition 10}
+The stacked $M=[a,B]$ has rank $\rank B+1$ if $a\notin\mathrm{range}\,B$ and $\rank B$ otherwise, and
+$a\in\mathrm{range}\,B$ if and only if a common $\beta$ exists. (a) With $\delta=0$ the null set is,
+among regime-wise specified $M$, the set of matrices of rank at most $m$, which is closed. (b) Let
+$u\ne0$ with $B_1u=B_2u=0$ and $w=(\epsilon;u)$. Then $Mw=\epsilon a$, and
+$M'=M-\epsilon aw\tr/\nrm w^2$ satisfies $M'w=0$ with nonzero first coordinate of $w$, so the first column of $M'$ is in the range
+of the others, a common $\beta$ exists for $M'$, and $\nrm{M'-M}=O(\epsilon)$. So $M$ is a limit of
+points of the null hypothesis. Rejection probabilities are continuous in the mean of a Gaussian vector.
+\end{pf}
+
+The argument of Proposition~10 arose in an independent reading of the proofs. Example from that
+reading: $m=k=2$, $B_1=B_2=\mathrm{diag}(1,0)$, $a_2-a_1=(\Delta,0)$; the first coordinate of $\beta$
+differs by $\Delta$ across regimes, Theorem~9\,(c) counts one restriction, and no test can detect it.
+
+\begin{stmt}{Proposition 11 (the counterfactual error as an attainable set)}
+Two regimes, $k\ge m$. The error made in regime 2 by an analyst who learned $\beta$ in regime 1 and
+accounted correctly for the new policy is the set
+$\mathcal E=\{a_2-B_2\beta:B_1\beta=a_1\}$, and $H_0$ holds if and only if $0\in\mathcal E$. For
+$\ell\in\R^k$, $\ell\neq0$, the values $\ell\tr e$, $e\in\mathcal E$, form an attainable set in the sense of
+Section~\ref{sec:cf}, with $v=\beta$, rule equations $B_1\beta=a_1$ and target
+$\ell\tr(a_2-B_2\beta)$. Hence Theorems~7 and~8 apply in the Gaussian model for the estimates of
+$(a_1,B_1,a_2,B_2)$: the projection set with the $\chis{k+1}$
+quantile covers each element of $\ell\tr\mathcal E$ with probability at least $1-\alpha$ for every
+rank of $B_1$ and every covariance, and it is bounded if the rank statistic of $B_1$ exceeds the
+critical value.
+\end{stmt}
+\begin{pf}{Proposition 11}
+$a_2-a_1=(B_2-B_1)\beta_1+B_2(\beta_2-\beta_1)$; the first term is what adaptation predicts and the
+second is $e$. The set $\{\ell\tr(a_2-B_2\beta):a_1-B_1\beta=0\}$ has the form
+$\{\Lambda(x_0+Gv):R(x_0+Gv)=d\}$ with $x_0=(a_2;a_1)$, $G=(-B_2;-B_1)$, $R=[0,I_k]$, $d=0$,
+$\Lambda=[\ell\tr,0]$.
+\end{pf}
+
+When $\beta$ is profiled out of the stacked moments with independent regimes, the reduced critical
+value for the test of $H_0$ is subject to Sections~\ref{sec:law} to~\ref{sec:open}: it is valid if
+within each regime the covariance is Kronecker and at most $m$ of the transformed rows have nonzero
+mean (Proposition~6 after whitening within regimes; when the column factors are proportional across
+regimes this is Lemma~2); it is not valid in general with serially dependent moments (Theorem~2 is
+this design, with regimes as blocks); and with independent observations and several informative
+regimes its validity is a case of the open question of Section~\ref{sec:open}.
+
+\section{Simulations}\label{sec:sim}
+
+All numbers of this section are computed, for the designs stated; they prove nothing beyond them.
+
+\paragraph{Smallest counterfactual design} ($q=H=k=1$, known covariance, 20{,}000 replications,
+standard error of a coverage about $0.0015$). Sixteen designs with a point-identified target: weak
+experiments, ill-conditioned rules and the point $X=0$, under Kronecker and conformal ($L=19$)
+covariance. Projection set: coverage between $0.978$ and $1.000$. Reduced set: $0.948$ to $0.997$
+under Kronecker covariance; under the conformal covariance $0.938$ at a weak experiment and $0.926$
+at $X=0$ (closed form $0.9254$). Delta method: $0.949$ with a strong experiment and a well-conditioned
+rule; $0.616$ and $0.343$ for the rules $K=-0.97$ and $K=-0.99$ with a strong experiment. The
+probability of a bounded set falls from $1.000$ to about $0.014$ (projection) and $0.048$ (reduced)
+as $C\to0$, by either route. Median length when $C$ is well identified: $4.64$ against $3.71$.
+
+\paragraph{A larger design} ($q=H=k=2$; two policy experiments measured by noisy proxies, a demand
+shock for the baseline, rule $z=\phi y$, raw responses from one regression on current and lagged
+proxies, heteroskedasticity-robust covariance estimated in every replication; $T=400$, 1{,}000
+replications, standard error of a coverage about $0.007$). Table~\ref{tab:mc} reports coverage of the
+projection set ($\chis3$), the reduced set ($\chis1$) and the delta method, and the probability of a
+bounded set. The projection set keeps coverage in every row. For the nearly indeterminate rules
+($\phi=-1.3,-1.39$; $\det C$ vanishes near $\phi=-1.40$) the proxies are strong, the delta method
+covers between $0.78$ and $0.29$, and both Anderson--Rubin sets are unbounded in most samples: the
+failure is specific to the rule, as Theorem~8\,(c) describes. In the first row the reduced set and the
+delta method cover $0.93$ to $0.94$; at $T=1600$ the coverages in that row are $0.990$, $0.950$,
+$0.955$, so this is a small-sample effect together with sampling noise. In this design the reduced
+set did not under-cover beyond that; Theorem~1 shows that this cannot be relied on for other
+covariances. A first version of the heteroskedastic rows used a wrong true value of the target and
+was withdrawn; the rows shown are from the corrected program.
+
+\begin{table}[ht]
+\centering\small
+\caption{Coverage at nominal $0.95$ and probability of a bounded set; $q=H=k=2$, $T=400$.}\label{tab:mc}
+\begin{tabular}{llrccccc}
+\toprule
+errors & proxy & rule $\phi$ & projection & reduced & delta & $P$(bdd), proj. & $P$(bdd), red.\\
+\midrule
+homosk. & 2 & 1.5 & 0.987 & 0.932 & 0.938 & 1.000 & 1.000\\
+homosk. & 0.5 & 1.5 & 0.992 & 0.950 & 0.968 & 0.456 & 0.754\\
+homosk. & 0.15 & 1.5 & 1.000 & 0.990 & 0.996 & 0.005 & 0.054\\
+homosk. & 2 & $-1.3$ & 0.993 & 0.938 & 0.781 & 0.028 & 0.130\\
+homosk. & 2 & $-1.39$ & 0.994 & 0.937 & 0.319 & 0.006 & 0.067\\
+heterosk. & 2 & 1.5 & 0.995 & 0.950 & 0.957 & 1.000 & 1.000\\
+heterosk. & 0.5 & 1.5 & 0.998 & 0.959 & 0.973 & 0.357 & 0.669\\
+heterosk. & 0.15 & 1.5 & 1.000 & 0.991 & 0.997 & 0.000 & 0.033\\
+heterosk. & 2 & $-1.3$ & 0.994 & 0.935 & 0.709 & 0.025 & 0.137\\
+heterosk. & 2 & $-1.39$ & 0.994 & 0.944 & 0.294 & 0.006 & 0.059\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Estimated weights.} In an i.i.d.\ design with the conformal covariance and moments
+$Y_t-X_t\gamma$, the reduced test with an estimated weight matrix, $n=500$, 20{,}000 replications,
+rejects with frequency $0.0762$ at $L=19$ and $0.1065$ at $L=99$ (limits $0.0746$ and $0.1120$;
+$n=500$ is not yet at the limit for $L=99$).
+
+\paragraph{Invariance.} The stacked design of Theorem~2 with two regimes gives the sizes quoted
+there. Theorem~9 was checked in exact arithmetic on 300 random instances.
+
+\section{Related results stated without a covariance restriction}\label{sec:lit}
+
+\paragraph{Kleibergen and Mavroeidis (2009), Theorem 1.} Their Assumption~1 is a joint central limit
+theorem for the sample moments and their derivative with an unrestricted positive semidefinite
+long-run covariance; they name moment and mixing conditions as sufficient. Their subset $S$ statistic is the continuously updated
+objective minimised over the coefficients not under test, which with a known covariance and normal
+moments is the statistic of Section~\ref{sec:stat}. Their Theorem~1 states that the limiting
+distribution of the subset $S$ statistic is bounded by the chi-square distribution with the reduced
+degrees of freedom, and gives analogous bounds for three other subset statistics; for the proof it
+refers to Kleibergen and Mavroeidis (2008), an unpublished paper. Beside this stand three facts.
+Guggenberger et al.\ (2012), whose authors include both, prove the bound for the subset
+Anderson--Rubin statistic under a Kronecker covariance and write that they are not aware of a result
+without that assumption. Lee (2014, p.~10) writes that the reduced critical values were applied to
+time-series data there ``based on a conjecture'', and reports the simulations described above. And
+Theorem~1 of this paper gives the exact law in Lee's design, with probabilities $0.105$ and $0.129$ of
+exceeding the reduced 5\% value at his $\eta=4$ and $\eta=10$. How these fit together depends on the
+reading of their theorem. Their set-up requires the moment condition to be uniquely satisfied at the
+true value, which excludes exact non-identification, the case of Proposition~3; it does not exclude a
+first stage that is local to zero. An independent reading constructed a process of the type of
+Proposition~3 at a right angle with a first stage of order $T^{-1/2}$, checked the stated
+assumptions of the 2009 paper and of the February 2008 version of the unpublished paper against it
+(taking as standard that a stable Gaussian autoregression is strongly mixing), and computed on Lee's
+law at $\eta=4$ rejection probabilities of the reduced test of $0.105$ with no identification and
+$0.086$, $0.065$ and $0.047$ at Lee's $\lambda=0.5,1,2$ (those programs are not in the package). Our reading is therefore:
+their Theorem~1 is stated without a restriction on the long-run covariance; read as a statement
+about size under weak identification it would be at odds with Lee's design along sequences with a
+first stage local to zero, if the feasible statistic has the law above as its limit along such
+sequences, which is not verified here; read pointwise, for a fixed process with a unique true value, it is not
+contradicted by anything here. Only the bound for the $S$ statistic is concerned; nothing was computed
+for their other statistics. Not verified: that the limit of the feasible statistic along such
+sequences is exactly the law above; other versions of the 2008 paper; whether a correction has
+appeared.
+
+\paragraph{Inoue, Jord\`a and Kuersteiner (2025).} This preprint (arXiv:2507.01167, version~1, the
+only version at the time of writing, not refereed) states as its Theorem~3.1 that the statistic of
+Section~\ref{sec:stat} with reduced degrees of freedom has asymptotic size $\alpha$ uniformly, for
+general moment functions, heteroskedasticity and serial dependence, with no rank condition on the
+Jacobian of the nuisance parameter. Beside this stands the i.i.d.\ design with the conformal covariance and moments $Y_t-X_t\gamma$: as
+we read the preprint's Assumptions~1 to~6, the design satisfies them, and in it the reduced test
+rejects with the closed-form probability of Theorem~1, up to 14.65\% at nominal 5\%. We could not
+follow the proof of Lemma~3.1\,(iii) for this design. Our reading of the assumptions may be mistaken.
+A limit of the example: in it the
+covariance between the noise of the Jacobian and the moment is antisymmetric, whereas one-equation
+instrumental-variable moments with independent observations have a symmetric one (Proposition~4);
+whether their theorem holds in that class is the open question of Section~\ref{sec:open} and is not
+settled here. The example is Lee's design. We have put this question to the authors.
+
+\paragraph{Andrews and Mikusheva (2016).} Their Theorem~1 bounds the law of a minimum-distance
+statistic by a variable that depends on the dimensions and on the curvature of the null set in the
+metric of the covariance, between the reduced and the projection chi-square. The set of matrices of
+rank at most $r-1$ is not a regular manifold at matrices of lower rank, and they note that for linear
+models with several endogenous regressors their approach gives the projection value. Their bound
+implies Lemma~1 and gives valid critical values below projection away from the singular set, which
+this paper does not. It does not give an exact law or the statement that no smaller constant is
+valid, and it uses no symmetry of the covariance, so it offers no route to the open question. They
+cite Lee for ``examples of nonhomoscedastic IV models'' in which the reduced value over-rejects.
+
+\paragraph{Others.} Chen and Fang (2019) show by simulation that a rank statistic of a different
+type over-rejects at the zero $2\times2$ matrix for one covariance. Guggenberger, Kleibergen and
+Mavroeidis (2019) note that the subvector test with homoskedastic weighting has size above nominal
+under heteroskedasticity. Andrews (2017) refers to Lee (2014) ``for related results''. For
+counterfactuals: Montiel Olea, Stock and Watson (2021) give Fieller-type sets for one response and
+one instrument; Wang (2024) gives delta-method inference for policy-path counterfactuals under
+full-rank assumptions, and writes the counterfactual as an instrumental-variables regression; McKay
+and Wolf (2023) and Caravello, McKay and Wolf (2026) report posterior bands; Kitagawa and Martinalli
+(2026) study decision rules under invertibility.
+
+\section{What is not established}\label{sec:not}
+
+The open question of Section~\ref{sec:open}. Whether the projection value is the smallest universal
+one for an odd number of instruments with one nuisance coefficient, and for square matrices of sizes
+other than $2,4,8$. A closed form at weak but nonzero identification. Proposition~3 with an estimated
+long-run covariance. The asymptotic version of Theorem~7 from primitives (estimators of the
+responses, estimation of the long-run covariance).
+
+Rules that the experiments cannot implement exactly. With fewer experiments than rule dates, the
+usual empirical situation, the system $Cv=b$ generically has no solution, the attainable set is
+empty, and applied work uses a least-squares approximation in the sense of McKay and Wolf (2023).
+That target is a different functional and is not covered by Theorems~7 and~8: its defining condition
+is quadratic in the responses, and it is discontinuous where $C$ loses rank. Covered are rules
+imposed at as many dates as there are experiments, and exact implementability as a maintained
+restriction, in which case an empty set is a rejection of implementability. For the least-squares
+target the only valid set we can offer is the image of a joint confidence region for $T\Pi$, which
+is very conservative.
+
+Simulations: two counterfactual designs; no design with many rule dates, none with serially
+dependent moments and an estimated long-run covariance, no calibration to an estimated model.
+
+Novelty of any statement. Read in the published version: Guggenberger et al.\ (2012; Section~2,
+Theorem~1 and its comments; proofs not checked); Andrews and Mikusheva (2016; Sections~1 to~3);
+Dufour (1997; Sections~1 to~3 and~5.1, statements only); Kleibergen and Mavroeidis (2009; Section~3).
+Read in full: Lee (2014, chapter~1), including the page images where the text layer is poor. Read in
+part: Andrews (2017, introduction); Guggenberger, Kleibergen and Mavroeidis (2019, introduction and
+assumptions; 2024, parts, in the arXiv version); Chen and Fang (2019, Section~2); Wang (2024);
+Inoue, Jord\`a and Kuersteiner (2025; Sections~2 and~3, the assumptions, Theorem~3.1 and the proof of
+Lemma~3.1); Kleibergen and Mavroeidis (2008, version of February 2008: the assumptions and the
+statements of Theorems~2a, 2b and~3; by the independent reading only). Not read by us: Stock and Wright (2000), Dufour and
+Taamouti (2005), Cragg and Donald (1997), Fieller (1954), Anderson and Rubin (1949), Montiel Olea,
+Stock and Watson (2021), Londschien and B\"uhlmann (2026), Magnusson and Mavroeidis (2014, beyond the
+abstract), Lind\'e (2001) and Rudebusch (2005) beyond their main argument, Borell (1975), Sudakov and
+Tsirelson (1974), Radon (1922), Hurwitz (1922); of Horodecki et al.\ (1996) only the abstract. The
+literature on tests of structural stability with weak identification was not surveyed.
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
+his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
+results to pursue, set the standards of verification, and required independent re-derivations,
+exact computations and adversarial readings before a claim was kept. Under that direction the AI
+system was used to derive and check proofs, to write the programs, to run the computations and to
+draft the text. The proofs and the survey of the
+literature were each read again independently; these readings relied on the same AI system and may
+therefore share blind spots. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs: MIT License.
+
+\appendix
+
+\section{The ratio: Fieller's set (known)}
+
+Let $(\hat a,\hat c)\sim N((a,c),\Omega)$ with $\Omega$ known and positive definite, $\theta=a/c$,
+$c\ne0$, $z$ the $1-\alpha/2$ normal quantile, and
+$\mathcal F=\{t:(\hat a-t\hat c)^2\le z^2(1,-t)\Omega(1,-t)\tr\}$. Then (i)
+$P(\theta\in\mathcal F)=1-\alpha$; (ii) $\mathcal F$ is a bounded interval if
+$\hat c^2>z^2\Omega_{cc}$, and otherwise the complement of an open interval or the whole line, with
+$P(\mathcal F\text{ unbounded})=P(\chis1(c^2/\Omega_{cc})\le z^2)$, which tends to $1-\alpha$ as
+$c\to0$; (iii) for the delta-method interval, for fixed $a\neq0$ the coverage tends to zero as
+$c\to0$. For (i), $\hat a-\theta\hat c$ is normal with mean zero and variance
+$(1,-\theta)\Omega(1,-\theta)\tr$; (ii) is the discussion of a quadratic inequality; for (iii), the
+law of the interval converges to a tight law while $|\theta|\to\infty$. This is the case $H=k=1$ of
+Section~\ref{sec:cf} with a known baseline. In simulation (one million draws per design, 26 designs)
+the coverage of $\mathcal F$ is between $0.9496$ and $0.9504$, and that of the delta method is $0.11$
+at $c$ equal to one hundredth of its standard error with $a=1$.
+
+\section{Square matrices: a lower bound}
+
+\begin{stmt}{Proposition B}
+Let $\hat X$ be $n\times n$ Gaussian with mean zero. For every $c>0$ the supremum over positive
+definite covariances of $P(S>c)$ is at least $P(\chis{\rho(n)}>c)$, where $\rho(n)$ is the
+Radon--Hurwitz number ($\rho=1,2,1,4,1,2,1,8$ for $n=1,\dots,8$). Since $P(S>c)\le P(\chis n>c)$
+always, the projection value is the smallest universal critical value for $n=2,4,8$.
+\end{stmt}
+\begin{pf}{Proposition B}
+There are matrices $A_1,\dots,A_\rho$ with $A_i\tr A_j+A_j\tr A_i=2\delta_{ij}I$ (Radon 1922; Hurwitz
+1922), so that $\sum_it_iA_i$ is $\nrm t$ times an orthogonal matrix. Let $U$ be their span and
+$E=\sum_ix_iA_i+\epsilon Y$ with $x\sim N(0,I_\rho)$ and $Y$ standard normal on the orthogonal
+complement of $U$ in the Frobenius inner product, independent. A singular $Z=\sum_it_iA_i+\zeta$,
+$\zeta\perp U$, needs $\nrm\zeta_F\ge\sigma_{\min}(\sum_it_iA_i)=\nrm t$. The squared distance from $E$
+to $Z$ is $\nrm{x-t}^2+\epsilon^{-2}\nrm{\epsilon Y-\zeta}_F^2$, and $S\le b:=\nrm x^2+\nrm Y_F^2$
+(take $Z=0$). At a minimiser $\nrm{\epsilon Y-\zeta}_F\le\epsilon\sqrt b$, so
+$\nrm t\le\nrm\zeta_F\le\epsilon(\nrm Y_F+\sqrt b)$ and
+$S\ge(\nrm x-\epsilon(\nrm Y_F+\sqrt b))_+^2\to\nrm x^2$ as $\epsilon\to0$, pointwise. Fatou's lemma
+gives $\liminf P(S>c)\ge P(\nrm x^2>c)$.
+\end{pf}
+
+\begin{thebibliography}{99}
+\bibitem{anru} Anderson, T. W., and H. Rubin (1949). Estimation of the parameters of a single equation
+in a complete system of stochastic equations. \emph{Annals of Mathematical Statistics} 20(1), 46--63.
+\bibitem{dwk} Andrews, D. W. K. (2017). Identification-robust subvector inference. Cowles Foundation
+Discussion Paper 2105.
+\bibitem{am} Andrews, I., and A. Mikusheva (2016). A geometric approach to nonlinear econometric
+models. \emph{Econometrica} 84(3), 1249--1264.
+\bibitem{refA1} Atashbar, T. (2026a). Policy-rule counterfactuals after the Lucas critique, Paper 1: When the policy instrument is also a signal. Version 1.0, Zenodo, \url{https://doi.org/10.5281/zenodo.24672023}.
+\bibitem{refA2} Atashbar, T. (2026b). Policy-rule counterfactuals after the Lucas critique, Paper 2: What a rule change requires at second order. Version 1.0, Zenodo, \url{https://doi.org/10.5281/zenodo.24672186}.
+\bibitem{refA3} Atashbar, T. (2026c). Policy-rule counterfactuals after the Lucas critique, Paper 3: Bounds on the speed and cost of acquiring credibility. Version 1.0, Zenodo, \url{https://doi.org/10.5281/zenodo.24672313}.
+\bibitem{refA4} Atashbar, T. (2026d). Policy-rule counterfactuals after the Lucas critique, Paper 4: Missing policy shocks, and what structure can and cannot buy. Version 1.0, Zenodo, \url{https://doi.org/10.5281/zenodo.24684401}.
+\bibitem{bor} Borell, C. (1975). The Brunn--Minkowski inequality in Gauss space. \emph{Inventiones
+Mathematicae} 30, 207--216.
+\bibitem{cmw} Caravello, T. E., A. McKay and C. K. Wolf (2026). Evaluating monetary policy
+counterfactuals: when do we need structural models? NBER Working Paper 32988 (September 2024, revised
+September 2026). doi:10.3386/w32988.
+\bibitem{cf} Chen, Q., and Z. Fang (2019). Improved inference on the rank of a matrix.
+\emph{Quantitative Economics} 10(4), 1787--1824.
+\bibitem{cd} Cragg, J. G., and S. G. Donald (1997). Inferring the rank of a matrix. \emph{Journal of
+Econometrics} 76, 223--250.
+\bibitem{duf} Dufour, J.-M. (1997). Some impossibility theorems in econometrics with applications to
+structural and dynamic models. \emph{Econometrica} 65(6), 1365--1387.
+\bibitem{dt} Dufour, J.-M., and M. Taamouti (2005). Projection-based statistical inference in linear
+structural models with possibly weak instruments. \emph{Econometrica} 73(4), 1351--1365.
+\bibitem{fie} Fieller, E. C. (1954). Some problems in interval estimation. \emph{Journal of the Royal
+Statistical Society, Series B} 16(2), 175--185.
+\bibitem{gkmc} Guggenberger, P., F. Kleibergen, S. Mavroeidis and L. Chen (2012). On the asymptotic
+sizes of subset Anderson--Rubin and Lagrange multiplier tests in linear instrumental variables
+regression. \emph{Econometrica} 80(6), 2649--2666.
+\bibitem{gkm19} Guggenberger, P., F. Kleibergen and S. Mavroeidis (2019). A more powerful subvector
+Anderson Rubin test in linear instrumental variables regression. \emph{Quantitative Economics} 10(2),
+487--526.
+\bibitem{gkm24} Guggenberger, P., F. Kleibergen and S. Mavroeidis (2024). A powerful subvector
+Anderson--Rubin test in linear instrumental variables regression with conditional heteroskedasticity.
+\emph{Econometric Theory} 40, 957--1002. arXiv:2103.11371.
+\bibitem{hor} Horodecki, M., P. Horodecki and R. Horodecki (1996). Separability of mixed states:
+necessary and sufficient conditions. \emph{Physics Letters A} 223, 1--8. arXiv:quant-ph/9605038.
+\bibitem{hur} Hurwitz, A. (1922). \"Uber die Komposition der quadratischen Formen. \emph{Mathematische
+Annalen} 88, 1--25.
+\bibitem{ijk} Inoue, A., \`O. Jord\`a and G. M. Kuersteiner (2025). Uniform validity of the subset
+Anderson--Rubin test under heteroskedasticity and nonlinearity. arXiv:2507.01167, version 1.
+\bibitem{kima} Kitagawa, T., and S. Martinalli (2026). Evidence-based policy choice in macroeconomics.
+arXiv:2610.27405.
+\bibitem{km08} Kleibergen, F., and S. Mavroeidis (2008). Inference on subsets of parameters in GMM
+without assuming identification. Working paper, Brown University.
+\bibitem{km09} Kleibergen, F., and S. Mavroeidis (2009). Weak instrument robust tests in GMM and the
+new Keynesian Phillips curve. \emph{Journal of Business and Economic Statistics} 27(3), 293--311.
+\bibitem{lee} Lee, J. (2014). Asymptotic sizes of subset Anderson--Rubin tests with weakly identified
+nuisance parameters and general covariance structure. Chapter 1 of \emph{Three Essays on
+Econometrics}, Ph.D. thesis, Massachusetts Institute of Technology.
+\bibitem{lin} Lind\'e, J. (2001). Testing for the Lucas critique: a quantitative investigation.
+\emph{American Economic Review} 91(4), 986--1005.
+\bibitem{lb} Londschien, M., and P. B\"uhlmann (2026). Weak-instrument-robust subvector inference in
+instrumental variables regression: a subvector Lagrange multiplier test and properties of subvector
+Anderson--Rubin confidence sets. arXiv:2407.15256 (July 2024, revised March 2026).
+\bibitem{luc} Lucas, R. E., Jr. (1976). Econometric policy evaluation: a critique.
+\emph{Carnegie-Rochester Conference Series on Public Policy} 1, 19--46. doi:10.1016/S0167-2231(76)80003-6.
+\bibitem{mm} Magnusson, L. M., and S. Mavroeidis (2014). Identification using stability restrictions.
+\emph{Econometrica} 82(5), 1799--1851.
+\bibitem{mw} McKay, A., and C. K. Wolf (2023). What can time-series regressions tell us about policy
+counterfactuals? \emph{Econometrica} 91(5), 1695--1725. doi:10.3982/ECTA21045.
+\bibitem{msw} Montiel Olea, J. L., J. H. Stock and M. W. Watson (2021). Inference in structural vector
+autoregressions identified with an external instrument. \emph{Journal of Econometrics} 225(1), 74--87.
+\bibitem{rad} Radon, J. (1922). Lineare Scharen orthogonaler Matrizen. \emph{Abhandlungen aus dem
+Mathematischen Seminar der Universit\"at Hamburg} 1, 1--14.
+\bibitem{rud} Rudebusch, G. D. (2005). Assessing the Lucas critique in monetary policy models.
+\emph{Journal of Money, Credit and Banking} 37(2), 245--272.
+\bibitem{sw} Stock, J. H., and J. H. Wright (2000). GMM with weak identification. \emph{Econometrica}
+68(5), 1055--1096.
+\bibitem{st} Sudakov, V. N., and B. S. Tsirelson (1974). Extremal properties of half-spaces for
+spherically invariant measures. \emph{Zapiski Nauchnykh Seminarov LOMI} 41, 14--24.
+\bibitem{wang} Wang, E. (2024). Structural counterfactual analysis in macroeconomics: theory and
+inference. Working paper, listed in the programme of the 2025 annual meeting of the American
+Economic Association.
+\end{thebibliography}
+
+\end{document}

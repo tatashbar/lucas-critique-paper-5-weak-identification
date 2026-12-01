@@ -1,0 +1,28 @@
+replications 20000, seed 20261130; s.e. of a coverage near 0.95: 0.0015
+design | cover proj (chi2_2) | cover reduced (chi2_1) | cover delta | P(bounded) proj | median length proj | P(bounded) reduced | median length reduced | max |S(+-1e7) - S_C|/(1+S_C)
+--- covariance: Sigma = I; baseline y0 = 1, z0 = 0, rule z = 0.5 y (K = 0.5, d = 0), experiment (a, b) = s (-1, 1)
+instrument strength s = 10 | 0.9858 | 0.9488 | 0.9494 | 1.0000 | 4.64 | 1.0000 | 3.71 | 2.6e-06
+instrument strength s = 3 | 0.9897 | 0.9564 | 0.9592 | 0.9415 | 5.06 | 0.9818 | 3.95 | 3.5e-05
+instrument strength s = 1 | 0.9981 | 0.9881 | 0.9842 | 0.1346 | inf | 0.2697 | inf | 6.3e-05
+instrument strength s = 0.3 | 0.9995 | 0.9960 | 0.9912 | 0.0231 | inf | 0.0694 | inf | 8.9e-05
+instrument strength s = 0 | n/a | n/a | n/a | 0.0138 | inf | 0.0490 | inf | 6.9e-05
+--- covariance: Sigma = I; strong experiment (a, b) = (-10, 10), rule z = K y with K -> -1 (C = 10 (1 + K) -> 0)
+K = -0.9 | 0.9856 | 0.9511 | 0.9399 | 0.0447 | inf | 0.1155 | inf | 1.4e-03
+K = -0.97 | 0.9842 | 0.9483 | 0.6163 | 0.0179 | inf | 0.0567 | inf | 1.5e-03
+K = -0.99 | 0.9856 | 0.9508 | 0.3434 | 0.0141 | inf | 0.0495 | inf | 1.5e-03
+K = -1 | n/a | n/a | n/a | 0.0144 | inf | 0.0478 | inf | 1.5e-03
+--- covariance: Sigma = I; zero mean: irrelevant experiment (a, b) = 0 and baseline already on the rule (y0 = 1, z0 = 0.5, K = 0.5)
+zero mean | 0.9998 | 0.9966 | 0.9916 | 0.0140 | inf | 0.0483 | inf | 6.8e-05
+--- covariance: conformal L=19; baseline y0 = 1, z0 = 0, rule z = 0.5 y (K = 0.5, d = 0), experiment (a, b) = s (-1, 1)
+instrument strength s = 10 | 0.9852 | 0.9497 | 0.9503 | 1.0000 | 5.92 | 1.0000 | 4.73 | 5.2e-06
+instrument strength s = 3 | 0.9876 | 0.9567 | 0.9618 | 0.9801 | 6.43 | 0.9940 | 4.99 | 4.9e-05
+instrument strength s = 1 | 0.9870 | 0.9571 | 0.9759 | 0.1694 | inf | 0.3224 | inf | 8.2e-05
+instrument strength s = 0.3 | 0.9815 | 0.9384 | 0.9590 | 0.0243 | inf | 0.0712 | inf | 8.1e-05
+instrument strength s = 0 | n/a | n/a | n/a | 0.0130 | inf | 0.0495 | inf | 7.1e-05
+--- covariance: conformal L=19; strong experiment (a, b) = (-10, 10), rule z = K y with K -> -1 (C = 10 (1 + K) -> 0)
+K = -0.9 | 0.9867 | 0.9500 | 0.9334 | 0.0720 | inf | 0.1721 | inf | 8.9e-04
+K = -0.97 | 0.9857 | 0.9504 | 0.6408 | 0.0177 | inf | 0.0615 | inf | 8.6e-04
+K = -0.99 | 0.9842 | 0.9487 | 0.3629 | 0.0169 | inf | 0.0521 | inf | 8.2e-04
+K = -1 | n/a | n/a | n/a | 0.0135 | inf | 0.0496 | inf | 8.8e-04
+--- covariance: conformal L=19; zero mean: irrelevant experiment (a, b) = 0 and baseline already on the rule (y0 = 1, z0 = 0.5, K = 0.5)
+zero mean | 0.9784 | 0.9257 | 0.9577 | 0.0147 | inf | 0.0517 | inf | 8.9e-05

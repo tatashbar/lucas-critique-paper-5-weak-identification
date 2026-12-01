@@ -1,0 +1,6 @@
+replications 1000; s.e. near 0.95: 0.0069
+errors | case | cover proj (chi2_3) | cover reduced (chi2_1) | cover delta
+homosk. | T = 1600, estimated covariance | 0.990 | 0.950 | 0.955
+homosk. | T = 400, true covariance | 0.999 | 0.956 | 0.961
+heterosk. | T = 1600, estimated covariance | 0.997 | 0.941 | 0.944
+heterosk. | T = 400, true covariance | 0.997 | 0.957 | 0.956

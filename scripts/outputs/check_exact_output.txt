@@ -1,0 +1,2 @@
+exact checks passed: E1: 194, E2: 175, E3: 94, E4a: 97, E4b: 97, E5: 100, E6: 9
+E7: largest |numerical integral - closed form| over 15 cases: 2.43e-11

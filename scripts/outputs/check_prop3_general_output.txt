@@ -1,0 +1,6 @@
+a_z = 0.8, a_u = 0.8, w = 1.5708: numerical ratio 20.753086, formula 20.753086
+a_z = 0.9, a_u = 0.5, w = 1.0472: numerical ratio 5.462810, formula 5.462810
+a_z = 0.6, a_u = 0.95, w = 1.0000: numerical ratio 9.731246, formula 9.731246
+a_z = 0.3, a_u = 0.7, w = 2.5000: numerical ratio 1.482073, formula 1.482073
+a_z = 0.9, a_u = 0.9, w = 0.2000: numerical ratio 4.542415, formula 4.542415
+largest relative deviation (ratio, equal variances within each plane, cross terms): 8.44e-15

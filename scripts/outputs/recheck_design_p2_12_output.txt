@@ -1,0 +1,7 @@
+design 12 K = 2
+Z = [[0.29130479488013755, -0.1582417711288045], [12.836069373664266, -1.9583255308223029]]
+H = [[[0.0032, 0.0003], [0.0003, 0.0013]], [[432.6842, 263.9886], [263.9886, 161.9952]]]
+case zero mean: P(S > chi2_1 q.) = 0.0027 (s.e. 0.0015)
+case 0.3: P(S > chi2_1 q.) = 0.0504 (s.e. 0.0015); AR at the true direction: mean 2.013 (chi2_2 mean 2), share with S > AR(true): 0.0000
+case 1.0: P(S > chi2_1 q.) = 0.0519 (s.e. 0.0015); AR at the true direction: mean 2.031 (chi2_2 mean 2), share with S > AR(true): 0.0000
+case 3.0: P(S > chi2_1 q.) = 0.0505 (s.e. 0.0015); AR at the true direction: mean 1.989 (chi2_2 mean 2), share with S > AR(true): 0.0001

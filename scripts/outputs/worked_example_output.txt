@@ -1,0 +1,8 @@
+rule z = 0.5 y: C_hat = 1.500; plug-in theta = 0.6667; delta-method 95% interval [0.277, 1.056]
+   S_G = 50.00 (same for every rule), S_C = 45.000; chi2_2 quantile 5.991, chi2_1 quantile 3.841
+   projection (chi2_2): bounded, hull [0.152, 1.140]
+   reduced (chi2_1): bounded, hull [0.261, 1.047]
+rule z = -0.9 y: C_hat = 0.100; plug-in theta = 10.0000; delta-method 95% interval [-40.200, 60.200]
+   S_G = 50.00 (same for every rule), S_C = 0.138; chi2_2 quantile 5.991, chi2_1 quantile 3.841
+   projection (chi2_2): unbounded; the set is the complement of the interval (-0.623, 1.282) (end points by root finding)
+   reduced (chi2_1): unbounded; the set is the complement of the interval (-1.262, 1.662) (end points by root finding)

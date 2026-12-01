@@ -1,0 +1,7 @@
+400000 draws (common random numbers), s.e. of pi_plus about 0.0008
+exact value for (2,0,1,1) at the zero mean: 1 - 1/sqrt(3) = 0.42264973081037416
+largest |pi_plus - 1/2| found: (np.float64(0.09996250000000001), (1.0, 0.9, 'radius 4.0', 0.4000375))
+a = 0.2533; bound on the rejection probability of the nominal 5% reduced test: 0.0574
+critical value that restores 5% under this a: t with Q(t-a)+Q(t+a) = 0.05 -> c = 4.0854 (chi2_1 quantile 3.8415, chi2_2 quantile 5.9915)
+bound of Theorem 5 at pi_plus = 1 - 1/sqrt(3): 0.0544
+bound of Theorem 5 for the conformal family at L = 19 (pi_plus = L/(L+1)): 0.3765

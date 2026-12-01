@@ -1,0 +1,57 @@
+# Policy-Rule Counterfactuals after the Lucas Critique, Paper 5: Weak identification and the limits of a standard test
+
+Tohid Atashbar. Version v1.0, 1 December 2026. Not yet peer reviewed.
+
+## What this is
+
+A paper (`paper/paper_rank_failure.pdf`, 19 pages, with its LaTeX source) and the programs that produce the
+numbers in it (`scripts/`), except those that the paper attributes to an independent reading, whose programs are
+not in the package.
+
+## What is claimed
+
+- The centre of the paper is an analytic treatment of the main design of the first chapter of Lee's (2014) MIT
+  thesis. The
+  phenomenon (the subset Anderson-Rubin test with reduced degrees of freedom over-rejects under a general
+  covariance when the nuisance coefficient is weakly identified) and the numerical sharpness of the projection
+  critical value are Lee's, by simulation.
+- Proved here: the exact null law and a closed-form size in his two-instrument design at the point of no
+  identification (up to 14.65% at nominal 5%); that the projection value is the smallest one valid for all
+  covariances, for two instruments and for every even number with one nuisance coefficient; a stationary time-series design that produces
+  these covariances; that they cannot arise from serially uncorrelated moments in the two-instrument case.
+- Two partial answers to Lee's open question (a bound from Gaussian isoperimetry; validity of the reduced value
+  for independent rows with enough zero-mean rows).
+- Application to the counterfactual under a new policy rule: it is a rank condition on raw estimated responses;
+  the projection set covers each attainable value for every rank; the rule-specific rank statistic is never
+  larger than the rule-free one, which separates weak experiments from a nearly indeterminate rule.
+- Application to tests of invariance across policy regimes: how many restrictions invariance imposes, and when
+  they are testable.
+
+## What is not claimed
+
+- No new inference method. The projection argument, the Kronecker result (Guggenberger, Kleibergen, Mavroeidis
+  and Chen 2012) and the boundedness dichotomy are known; Section 2 of the paper names what is known.
+- Lee's question (is the reduced value valid under conditional heteroskedasticity alone?) remains open: no proof
+  and no counterexample.
+- Odd numbers of instruments: whether the projection value is sharp is open.
+- Rules that the experiments cannot implement exactly (the least-squares target used in applied work) are not
+  covered.
+- On Kleibergen and Mavroeidis (2009, Theorem 1) and on the preprint arXiv:2507.01167 the paper says what its
+  Section 10 says, with the limits stated there, and no more.
+- Novelty is not established; Section 11 of the paper lists what was and was not read.
+
+## How to check
+
+See `scripts/README.md` for the commands, expected outputs and running times; saved outputs are in
+`scripts/outputs/`. To rebuild the paper: `pdflatex paper_rank_failure.tex`, twice, in `paper/`.
+
+## How this work was carried out
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool,
+Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's
+direction and step-by-step guidance; see the last section of the paper. The author is responsible for the content
+and for any errors.
+
+## Licence
+
+Paper and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.

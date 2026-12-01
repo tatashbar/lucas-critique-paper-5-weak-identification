@@ -1,0 +1,8 @@
+T = 2000, replications = 20000, seed = 20261130; s.e. of a rejection frequency near 0.05: 0.0015
+a | angle | L formula | max rel. error of long-run covariance | rejection, simulated | closed form (asymptotic)
+0.0 | 1.5708 |    1.000 | 0.007 | 0.0037 | 0.0035
+0.5 | 1.5708 |    2.778 | 0.017 | 0.0157 | 0.0159
+0.8 | 1.5708 |   20.753 | 0.008 | 0.0777 | 0.0771
+0.9 | 1.5708 |   90.751 | 0.020 | 0.1123 | 0.1106
+0.9 | 0.5236 |   23.438 | 0.038 | 0.0728 | 0.0806
+0.8 | 0.0000 |    1.000 | 0.010 | 0.0026 | 0.0035
