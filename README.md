@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 1 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24702961 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24702962 .
+
 ## What this is
 
 A paper (`paper/paper_rank_failure.pdf`, 19 pages, with its LaTeX source) and the programs that produce the
