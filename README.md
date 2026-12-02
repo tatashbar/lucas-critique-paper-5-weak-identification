@@ -1,8 +1,10 @@
-# Policy-Rule Counterfactuals after the Lucas Critique, Paper 5: Weak identification and the limits of a standard test
+# Weak Identification and the Limits of a Standard Test: The Subset Anderson-Rubin Test under a General Covariance
 
-Tohid Atashbar. Version v1.0, 1 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 2 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24702961 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24702962 .
+
+This is Paper 5 of the series "Policy-Rule Counterfactuals after the Lucas Critique". Version 1.0 (1 December 2026) was posted under the title "Policy-Rule Counterfactuals after the Lucas Critique, Paper 5: Weak identification and the limits of a standard test". Version 1.1 changes the title, the note on the first page and the date line only; no statement, proof, number or program has changed.
 
 ## What this is
 
