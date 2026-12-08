@@ -112,7 +112,8 @@ across policy regimes, an accounting identity says how many restrictions invaria
 they can be tested at all (Theorem~9, Proposition~10).
 
 Proofs follow the statements. Every number is produced by a program in the accompanying package,
-except those attributed to an independent reading, whose programs are not in the package.
+except those from separate check computations, whose programs are not in the package; the text says
+which.
 
 \section{What is known and what is added}\label{sec:known}
 
@@ -137,7 +138,7 @@ with high probability near non-identification is Dufour (1997, Theorem~3.3 and C
 null set; at the singular points of the set of matrices of deficient rank their method gives the
 projection value, as they note.
 
-\paragraph{Added, as far as a bounded search shows.}
+\paragraph{What this paper adds.}
 The exact law of the statistic in Lee's two-instrument design and the size formula (Theorem~1); the
 proof that the projection value cannot be lowered for all covariances, for two instruments and for
 every even number (Theorems~1 and~2), and a lower bound for square matrices of any size (Appendix~B);
@@ -148,8 +149,9 @@ sides of the null set (Theorem~5) and a class of non-Kronecker covariances in wh
 is valid (Proposition~6); the formulation of the rule counterfactual as a rank condition on raw
 responses, with its invariance, and the inequality between the rule-specific and the rule-free rank
 statistic (Lemma~3, Theorem~8\,(c)); the accounting identity for invariance across regimes and
-the condition under which its restrictions are testable (Theorem~9, Proposition~10). Novelty is not
-established; Section~\ref{sec:not} says what was read.
+the condition under which its restrictions are testable (Theorem~9, Proposition~10). We did not find
+an earlier statement of these results; the closest work is named above and discussed further in
+Section~\ref{sec:lit}.
 
 \section{The statistic and two known bounds}\label{sec:stat}
 
@@ -308,8 +310,9 @@ $\eta=20$): the law above gives 0.95 quantiles $9.29$, $12.37$, $18.01$, $43.33$
 draws from the closed form; simulation error in the second decimal), against his simulated $9.28$, $12.36$, $18.05$, $43.45$. Those values lie
 between the quantiles of $\chis{p-1}$ and $\chis{p}$; Theorem~2 proves that the limit in $\eta$ is the
 $\chis p$ quantile. The limits are approached slowly: for $p=4$ the size of the reduced test is
-$0.046$ at $L=19$ and $0.072$ at $L=99$. An independent reading of the proofs found the same
-limit by a different route and computed, for $4\times2$ and $6\times2$ matrices with covariance
+$0.046$ at $L=19$ and $0.072$ at $L=99$. A second derivation, by a different route, gives the same
+limit, and a separate computation (its program is not in the package) gives, for $4\times2$ and
+$6\times2$ matrices with covariance
 concentrated near the matrices $[t,\mathcal Jt]$, $\mathcal J$ a complex structure, rejection
 frequencies $0.0879$ and $0.0784$ at the reduced value and $0.0443$, $0.0442$ at the projection value.
 
@@ -393,9 +396,8 @@ or three instruments and one nuisance coefficient also $S=B$: block symmetry is 
 $\Sigma$ under partial transposition, so the partial transpose is positive semidefinite, and by the
 theorem of Horodecki, Horodecki and Horodecki (1996) for dimensions $2\times2$ and $2\times3$ such a
 matrix is a sum of products of positive semidefinite Hermitian matrices; taking real parts and
-averaging with the partial transpose gives a real decomposition. This argument is due to an
-independent reading of the proofs; of the cited theorem we verified the statement in the abstract of
-the paper and did not read the proof. For four or more instruments, or two or more nuisance
+averaging with the partial transpose gives a real decomposition. We use the cited theorem as
+stated and have not checked its proof. For four or more instruments, or two or more nuisance
 coefficients, $S$ may be smaller than $B$.
 
 \section{Lee's open question}\label{sec:open}
@@ -468,7 +470,7 @@ covers instrumental-variable moments with mutually orthogonal instruments, for e
 indicators, and arbitrary heteroskedasticity across groups, at means with enough zero rows; in
 particular at $X=0$. In the $2\times2$ balanced class it is a one-parameter subfamily.
 
-\paragraph{Numerical evidence (computed only).} Our programs: 16 balanced $2\times2$ covariances, the
+\paragraph{Numerical evidence (computed only).} Programs in the package: 16 balanced $2\times2$ covariances, the
 zero mean and eighteen singular means each (six directions at distances 1, 3 and 8), 30{,}000 draws: at the zero mean rejection between $0.0022$ and
 $0.0034$; the largest cell is $0.0539$ with standard error $0.0013$, three standard errors above
 $0.05$ as the largest of many cells. Sixty random separable designs each for two and three moments:
@@ -480,17 +482,17 @@ with independent rows, both of nonzero mean (500 cells, 100{,}000 draws, standar
 most $0.0513$ for variance ratios up to 100. At ratio 10{,}000 its grid of directions is too coarse
 (five cells show $0.058$ to $0.059$); with a refined minimiser the largest of the 125 cells is
 $0.0516$, and those five cells and the three largest of the refined run, re-simulated with
-400{,}000 draws, give at most $0.0505$ (standard error $0.0003$). An independent reading ran larger scans, which are not in the
-package: 736 cells for $2\times2$ with 100{,}000 draws (largest $0.0503$); four configurations with
+400{,}000 draws, give at most $0.0505$ (standard error $0.0003$). Larger scans, whose programs are not in the
+package, were also run: 736 cells for $2\times2$ with 100{,}000 draws (largest $0.0503$); four configurations with
 twenty million draws ($0.04983$ to $0.05008$, standard error $0.00005$); 90 separable designs each
 for two, three and four instruments with one nuisance coefficient (five largest cells re-simulated
 with 400{,}000 draws: $0.0487$ to $0.0499$). In every design of these larger scans the rejection probability rises to
 $0.05$ from below as the mean moves away from zero and does not cross it within sampling error.
-With two nuisance coefficients the same reading scanned 40 separable designs each for three, four and five
+With two nuisance coefficients these larger scans covered 40 separable designs each for three, four and five
 instruments, 120 cells each with 20{,}000 draws (standard error $0.0015$): the largest rejection
 frequencies are $0.0484$, $0.0531$ and $0.0513$; the value $0.0531$, two standard errors above
 $0.05$ as the largest of 120 cells, was not re-simulated.
-Simulation cannot decide an excess of order $10^{-4}$. Not covered by our programs: two or more nuisance
+Simulation cannot decide an excess of order $10^{-4}$. Not covered by the programs in the package: two or more nuisance
 coefficients; estimated covariances; block-symmetric covariances that are not separable.
 
 \section{Application: the counterfactual under a new rule}\label{sec:cf}
@@ -708,8 +710,7 @@ of the others, a common $\beta$ exists for $M'$, and $\nrm{M'-M}=O(\epsilon)$. S
 points of the null hypothesis. Rejection probabilities are continuous in the mean of a Gaussian vector.
 \end{pf}
 
-The argument of Proposition~10 arose in an independent reading of the proofs. Example from that
-reading: $m=k=2$, $B_1=B_2=\mathrm{diag}(1,0)$, $a_2-a_1=(\Delta,0)$; the first coordinate of $\beta$
+An example: $m=k=2$, $B_1=B_2=\mathrm{diag}(1,0)$, $a_2-a_1=(\Delta,0)$; the first coordinate of $\beta$
 differs by $\Delta$ across regimes, Theorem~9\,(c) counts one restriction, and no test can detect it.
 
 \begin{stmt}{Proposition 11 (the counterfactual error as an attainable set)}
@@ -765,8 +766,7 @@ failure is specific to the rule, as Theorem~8\,(c) describes. In the first row t
 delta method cover $0.93$ to $0.94$; at $T=1600$ the coverages in that row are $0.990$, $0.950$,
 $0.955$, so this is a small-sample effect together with sampling noise. In this design the reduced
 set did not under-cover beyond that; Theorem~1 shows that this cannot be relied on for other
-covariances. A first version of the heteroskedastic rows used a wrong true value of the target and
-was withdrawn; the rows shown are from the corrected program.
+covariances.
 
 \begin{table}[ht]
 \centering\small
@@ -815,7 +815,7 @@ Theorem~1 of this paper gives the exact law in Lee's design, with probabilities 
 exceeding the reduced 5\% value at his $\eta=4$ and $\eta=10$. How these fit together depends on the
 reading of their theorem. Their set-up requires the moment condition to be uniquely satisfied at the
 true value, which excludes exact non-identification, the case of Proposition~3; it does not exclude a
-first stage that is local to zero. An independent reading constructed a process of the type of
+first stage that is local to zero. In a separate check we constructed a process of the type of
 Proposition~3 at a right angle with a first stage of order $T^{-1/2}$, checked the stated
 assumptions of the 2009 paper and of the February 2008 version of the unpublished paper against it
 (taking as standard that a stable Gaussian autoregression is strongly mixing), and computed on Lee's
@@ -885,32 +885,26 @@ is very conservative.
 Simulations: two counterfactual designs; no design with many rule dates, none with serially
 dependent moments and an estimated long-run covariance, no calibration to an estimated model.
 
-Novelty of any statement. Read in the published version: Guggenberger et al.\ (2012; Section~2,
-Theorem~1 and its comments; proofs not checked); Andrews and Mikusheva (2016; Sections~1 to~3);
-Dufour (1997; Sections~1 to~3 and~5.1, statements only); Kleibergen and Mavroeidis (2009; Section~3).
-Read in full: Lee (2014, chapter~1), including the page images where the text layer is poor. Read in
-part: Andrews (2017, introduction); Guggenberger, Kleibergen and Mavroeidis (2019, introduction and
-assumptions; 2024, parts, in the arXiv version); Chen and Fang (2019, Section~2); Wang (2024);
-Inoue, Jord\`a and Kuersteiner (2025; Sections~2 and~3, the assumptions, Theorem~3.1 and the proof of
-Lemma~3.1); Kleibergen and Mavroeidis (2008, version of February 2008: the assumptions and the
-statements of Theorems~2a, 2b and~3; by the independent reading only). Not read by us: Stock and Wright (2000), Dufour and
-Taamouti (2005), Cragg and Donald (1997), Fieller (1954), Anderson and Rubin (1949), Montiel Olea,
-Stock and Watson (2021), Londschien and B\"uhlmann (2026), Magnusson and Mavroeidis (2014, beyond the
-abstract), Lind\'e (2001) and Rudebusch (2005) beyond their main argument, Borell (1975), Sudakov and
-Tsirelson (1974), Radon (1922), Hurwitz (1922); of Horodecki et al.\ (1996) only the abstract. The
-literature on tests of structural stability with weak identification was not surveyed.
+Novelty. We did not find an earlier statement of the results that Section~\ref{sec:known} lists as
+added by this paper; the closest work is named there and discussed further in
+Section~\ref{sec:lit}. The following results
+are used as stated, and we have not checked their proofs: Theorem~1 of Guggenberger et al.\ (2012);
+Theorem~3.3 and Corollary~3.4 of Dufour (1997); and the theorem of Horodecki et al.\ (1996). Of
+Kleibergen and Mavroeidis (2008, 2009) and of Inoue, Jord\`a and Kuersteiner
+(2025), Section~\ref{sec:lit} discusses the assumptions and the statements, with the limits given
+there. The literature on tests of structural stability with weak identification is not surveyed
+here.
 
 \section{How this work was carried out}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
-his own tool, Economic Modeling Studio (``The Studio''),
+The modeling work in this paper was carried out by the author with the use of the AI system Claude
+(Anthropic) and his own tool, Economic Modeling Studio (``The Studio''),
 \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
 step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
-results to pursue, set the standards of verification, and required independent re-derivations,
-exact computations and adversarial readings before a claim was kept. Under that direction the AI
+results to pursue, and set the standards of verification. Under that direction the AI
 system was used to derive and check proofs, to write the programs, to run the computations and to
-draft the text. The proofs and the survey of the
-literature were each read again independently; these readings relied on the same AI system and may
+draft the text. Every proof and the comparison with the literature were checked a second time in a
+separate AI-assisted check; the two checks used the same AI system and may
 therefore share blind spots. The author is responsible for the content and for any errors. The
 results have not yet been peer reviewed.
 

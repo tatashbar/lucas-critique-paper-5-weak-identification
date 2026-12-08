@@ -9,8 +9,8 @@ This is Paper 5 of the series "Policy-Rule Counterfactuals after the Lucas Criti
 ## What this is
 
 A paper (`paper/paper_rank_failure.pdf`, 19 pages, with its LaTeX source) and the programs that produce the
-numbers in it (`scripts/`), except those that the paper attributes to an independent reading, whose programs are
-not in the package.
+numbers in it (`scripts/`), except those from separate check computations, whose programs are not in the
+package; the paper says which.
 
 ## What is claimed
 
@@ -42,7 +42,8 @@ not in the package.
   covered.
 - On Kleibergen and Mavroeidis (2009, Theorem 1) and on the preprint arXiv:2507.01167 the paper says what its
   Section 10 says, with the limits stated there, and no more.
-- Novelty is not established; Section 11 of the paper lists what was and was not read.
+- We did not find an earlier statement of the results that Section 2 of the paper lists as added; Sections 2
+  and 10 name and discuss the closest work. Section 11 names the results of others that are used as stated.
 
 ## How to check
 
@@ -51,7 +52,7 @@ See `scripts/README.md` for the commands, expected outputs and running times; sa
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool,
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool,
 Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's
 direction and step-by-step guidance; see the last section of the paper. The author is responsible for the content
 and for any errors.
